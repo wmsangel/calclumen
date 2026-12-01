@@ -325,6 +325,12 @@ _(последние ~2 недели)_
   К разбору 16.11 / сб: (1) edge-кэш HTML (Cache Rule «cache everything» для /en/* с учётом cookie-баннера, либо Cache API
   в OpenNext), (2) ужать HTML главной (не инлайнить весь реестр/RSC-пейлоад), (3) стабильность чанков между деплоями (vendor-чанк),
   (4) AdsBot 17% — пока AdSense на пересмотре смысла ограничивать нет (без Mediapartners реклама не пройдёт), пересмотреть после.
+- **01.12 вт (ритм):** d7360aa — **/en/car-maintenance-cost-calculator** + печатный log (решение владельца 23.11, CRM 0mwstsd2sd ✅);
+  подпись студии теперь «Made by Igor Zagorodnyi» (nofollow noopener) + Person founder/author в JSON-LD главной. Разбор событий: GA4 сессии
+  80–90/день 23–24.11 → 10/день к 30.11 (скачок был нерегулярный), tool_opened 63/7д, **tool_used 0/7д** → узкое место «открыли → пользовались»:
+  дефолтный результат виден сразу, поля не трогают; гипотеза — отсутствие побуждения менять входы (не баг: tool_used на проде срабатывает);
+  следующий шаг — подсказка «Change the numbers to your own» у результата (чт 03.12). Задачи: AdSense 0mvarrq8hb закрыта (переподача — решение
+  владельца, план Б Media.net), OneLink 0mvarrq8ua → 05.12 (действие владельца), переобход 57 URL 0mwzy3j3fc → 03.12 (<!-- crm:0mwzy3j3fc7d55e8ce3e7e143 --> <!-- due:2026-12-03 -->).
 - **28.11 сб (ритм):** 977e622 — **57 кластерных URL возвращены** (cluster-core: index,follow + sitemap 240 + блок siblings; остальные
   noindex), критерий 05.01.2027 по показам Google; **/go B'** (click-time token, gotoken.ts + ClickTracker + route; в HTML и props нет
   партнёрских/ go-URL — 0 во всех проверенных страницах; голый/старый токен → 204, боты → 204, жест+свежий токен → 302), sub-id
