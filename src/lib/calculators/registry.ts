@@ -897,6 +897,16 @@ export const calculators: CalcDef[] = [
 
   // ── Auto ───────────────────────────────────────────────────
   {
+    slug: "car-maintenance-cost-calculator",
+    category: "auto",
+    title: "Car Maintenance Cost",
+    heading: "Car Maintenance Cost Calculator",
+    description:
+      "Estimate yearly, monthly and per-mile car maintenance costs by vehicle type, age and mileage, see what is due next and print a one-page maintenance log.",
+    keywords: ["car maintenance cost calculator", "car maintenance cost per year", "maintenance schedule by mileage", "vehicle maintenance log printable", "cost to maintain a car", "ev vs gas maintenance cost"],
+    isNew: true,
+  },
+  {
     slug: "auto-loan-calculator",
     category: "auto",
     title: "Auto loan",

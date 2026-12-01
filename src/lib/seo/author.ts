@@ -6,4 +6,5 @@ export const AUTHOR = {
   role: "Software developer and founder of CalcLumen",
   location: "Bishkek, Kyrgyzstan",
   github: "https://github.com/wmsangel",
+  site: "https://izagorodnyi.dev",
 } as const;

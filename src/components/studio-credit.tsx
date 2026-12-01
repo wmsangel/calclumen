@@ -3,7 +3,7 @@
 import { track } from "@/lib/track";
 
 /** Modest studio signature next to the copyright (network rule 20.11.2026):
- *  brand anchor only, rel="nofollow noopener", outbound_click event. */
+ *  name anchor (owner 30.11: show who the developer is), rel="nofollow noopener", outbound_click event. */
 export function StudioCredit() {
   return (
     <span>
@@ -15,7 +15,7 @@ export function StudioCredit() {
         className="hover:text-[var(--accent)]"
         onClick={() => track("outbound_click", { host: "izagorodnyi.dev", placement: "footer" })}
       >
-        izagorodnyi.dev
+        Igor Zagorodnyi
       </a>
     </span>
   );

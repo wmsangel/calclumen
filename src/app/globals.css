@@ -469,3 +469,15 @@ body {
     animation: none;
   }
 }
+
+/* Print-only maintenance log (car maintenance calculator): hidden on screen,
+   and when the "Print log" button sets body[data-print-log], only the log prints. */
+.log-print { display: none; }
+@media print {
+  body[data-print-log] * { visibility: hidden !important; }
+  body[data-print-log] .log-print,
+  body[data-print-log] .log-print * { visibility: visible !important; }
+  body[data-print-log] .log-print { display: block; position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; }
+  .log-print table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .log-print th, .log-print td { border: 1px solid #444; padding: 5px 6px; text-align: left; }
+}

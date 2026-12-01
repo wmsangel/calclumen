@@ -21,9 +21,10 @@ export function SiteJsonLd({ locale }: { locale: Locale }) {
         "@id": `${absUrl(locale, "about")}#${AUTHOR.id}`,
         name: AUTHOR.name,
         jobTitle: AUTHOR.role,
-        url: absUrl(locale, "about"),
-        sameAs: [AUTHOR.github],
+        url: AUTHOR.site,
+        sameAs: [AUTHOR.github, AUTHOR.site],
       },
+      author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.site },
       sameAs: [AUTHOR.github],
       contactPoint: {
         "@type": "ContactPoint",
