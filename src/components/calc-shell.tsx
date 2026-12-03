@@ -217,6 +217,9 @@ export function CalcShell({
       </p>
 
       {/* The interactive calculator */}
+      <p className="mt-6 -mb-4 text-xs text-[var(--ink-soft)] no-print">
+        Pre-filled with an example — change any number to calculate your own.
+      </p>
       <div className="mt-7">
         <CalcUseTracker slug={slug}>{children}</CalcUseTracker>
       </div>

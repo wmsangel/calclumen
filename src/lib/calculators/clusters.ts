@@ -29,6 +29,7 @@ export const CLUSTERS: Partial<Record<CategoryId, CalcCluster[]>> = {
         "extra-payment-calculator",
         "home-affordability-calculator",
         "rent-vs-buy-calculator",
+        "home-sale-proceeds-calculator",
         "mortgage-points-calculator",
         "home-equity-calculator",
         "down-payment-calculator",

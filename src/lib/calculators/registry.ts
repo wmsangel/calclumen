@@ -822,6 +822,16 @@ export const calculators: CalcDef[] = [
     isNew: true,
   },
   {
+    slug: "home-sale-proceeds-calculator",
+    category: "finance",
+    title: "Home Sale Proceeds",
+    heading: "Home Sale Proceeds Calculator",
+    description:
+      "Estimate net cash from selling a house: mortgage payoff, agent commissions, closing costs, transfer tax, repairs and capital gains tax after the exclusion.",
+    keywords: ["home sale proceeds calculator", "net proceeds from selling a house", "cost of selling a home", "house sale calculator", "capital gains on home sale calculator", "seller closing costs calculator"],
+    isNew: true,
+  },
+  {
     slug: "balance-transfer-calculator",
     category: "finance",
     title: "Balance transfer",

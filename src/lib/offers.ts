@@ -306,9 +306,12 @@ const KEEPER: Offer = {
   cta: "Try Keeper free",
 };
 
+// Keeper disabled 03.12: tracking link returns HTTP 404 (go2cloud offer 25 / aff 2191)
+// — worked 20.11, dead since; re-enable (offers: [KEEPER]) once the HasOffers
+// account/offer is confirmed live. TAX with no offers renders nothing.
 const TAX: OfferGroup = {
   label: "File your taxes with",
-  offers: [KEEPER],
+  offers: [],
 };
 
 const EDUCATION: OfferGroup = {
