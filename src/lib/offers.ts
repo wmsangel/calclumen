@@ -368,6 +368,7 @@ const INVESTING_SLUGS = new Set([
   "apy-calculator",
   "dividend-calculator",
   "fire-calculator",
+  "coast-fire-calculator",
 ]);
 
 // ── Geo-targeted offers ──────────────────────────────────────────

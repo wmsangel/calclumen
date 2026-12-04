@@ -235,6 +235,22 @@ export const calculators: CalcDef[] = [
     isNew: true,
   },
   {
+    slug: "coast-fire-calculator",
+    category: "finance",
+    title: "Coast FIRE",
+    heading: "Coast FIRE Calculator",
+    description:
+      "Find your Coast FIRE number — the savings that can grow alone to your FIRE nest egg by retirement — plus years to coast and the no-contribution path.",
+    keywords: [
+      "coast fire calculator",
+      "coast fi calculator",
+      "coast fire number",
+      "when can i stop contributing to retirement",
+      "coast financial independence",
+    ],
+    isNew: true,
+  },
+  {
     slug: "home-equity-calculator",
     category: "finance",
     title: "Home equity / HELOC",
