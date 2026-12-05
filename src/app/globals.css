@@ -481,3 +481,14 @@ body {
   .log-print table { width: 100%; border-collapse: collapse; font-size: 11px; }
   .log-print th, .log-print td { border: 1px solid #444; padding: 5px 6px; text-align: left; }
 }
+
+/* New Year garland (src/components/new-year.tsx): 4px strip of coloured lights. */
+.ny-garland {
+  position: absolute; left: 0; right: 0; top: 0; height: 4px; pointer-events: none;
+  background-image: repeating-linear-gradient(90deg, #e5484d 0 10px, #f5a623 10px 20px, #30a46c 20px 30px, #3e63dd 30px 40px);
+  opacity: 0.9;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ny-garland { animation: ny-twinkle 2.4s ease-in-out infinite alternate; }
+}
+@keyframes ny-twinkle { from { opacity: 0.55; } to { opacity: 1; } }

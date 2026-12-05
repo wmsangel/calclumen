@@ -5,6 +5,9 @@ import { formatMoney, formatPercent } from "@/lib/format";
 import { Field, Segmented, Stat, ToolCard } from "@/components/ui";
 import { NumberInput } from "@/components/number-input";
 import { ResultActions } from "@/components/result-actions";
+import { CalendarPlus } from "lucide-react";
+import { track } from "@/lib/track";
+import { buildIcs, ESTIMATED_TAX_DEADLINES } from "@/lib/ics";
 import { DUE_DATES_2026, NO_PAYMENT_THRESHOLD, estimatedTax } from "@/lib/math/estimated-tax";
 import { STANDARD_DEDUCTION, TAX_YEAR, type Filing } from "@/lib/math/federal-tax-2026";
 
@@ -48,6 +51,30 @@ export function QuarterlyEstimatedTaxCalculator() {
         paymentsMade: num(paid) || 0,
       })
     : null;
+
+  function downloadIcs() {
+    const amount = r ? usd(r.quarterlyTotal) : "";
+    const ics = buildIcs(
+      ESTIMATED_TAX_DEADLINES.map((d, i) => ({
+        uid: `est-${d.date}`,
+        date: d.date,
+        summary: d.label,
+        description: `${amount ? `Estimated amount per quarter: ${amount}. ` : ""}Pay via IRS Direct Pay (tax year and "Estimated tax"). Calculated at calclumen.com/en/quarterly-estimated-tax-calculator. Not tax advice.`,
+        remindDays: [14, 3],
+      })),
+      "Estimated tax deadlines",
+    );
+    const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "estimated-tax-deadlines.ics";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    track("ics_download", { tool: "quarterly-estimated-tax-calculator", item: "quarterly-estimated-tax-calculator" });
+    track("download", { tool: "quarterly-estimated-tax-calculator", format: "ics" });
+  }
 
   const summary = r
     ? `Quarterly estimated tax (${TAX_YEAR}): ${usd(r.quarterlyTotal)} per quarter (federal ${usd(r.quarterlyFederal)} + state ${usd(r.quarterlyState)}). Total federal tax ${usd(r.federalTotal)}: income tax ${usd(r.incomeTax)}, self-employment tax ${usd(r.seTax)}. Safe harbor: ${usd(r.requiredAnnual)} for the year.`
@@ -189,8 +216,11 @@ export function QuarterlyEstimatedTaxCalculator() {
             holiday it moves to the next business day; the Q4 payment can be skipped if you file and pay in full by
             February 1, 2027.
           </p>
-          <div className="mt-4">
+          <div className="mt-4 flex flex-wrap gap-2">
             <ResultActions summary={summary} />
+            <button type="button" onClick={downloadIcs} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--rule-strong)] bg-[var(--paper-2)] px-3 py-1.5 text-sm font-medium hover:border-[var(--accent)] transition-colors">
+              <CalendarPlus size={15} className="text-[var(--ink-soft)]" /> Add the 5 deadlines to my calendar (.ics)
+            </button>
           </div>
         </div>
       ) : null}

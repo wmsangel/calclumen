@@ -5,10 +5,12 @@ import { SiteSearch } from "./site-search";
 import { ThemeToggle } from "./theme-toggle";
 import { BrandMark } from "./brand";
 import { MobileMenu } from "./mobile-menu";
+import { NewYearGarland } from "./new-year";
 
 export function SiteHeader({ locale }: { locale: Locale }) {
   return (
     <header className="sticky top-0 z-30 bg-[var(--paper)]/85 backdrop-blur-md border-b border-[var(--rule)]">
+      <NewYearGarland />
       <div className="mx-auto max-w-6xl px-5 h-16 flex items-center gap-4">
         <Link href={`/${locale}`} className="flex items-center gap-2 shrink-0">
           <BrandMark size={32} />
