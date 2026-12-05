@@ -47,7 +47,11 @@ export function GoogleAnalytics() {
     else if(c==='essential'){gtag('consent','update',{ad_storage:'denied',analytics_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});}
   }catch(e){}
   gtag('js',new Date());
-  gtag('config','${GA_ID}');
+  // Strip search-text params (q, s, query, search) from page_location so typed
+  // queries never reach GA4 via the URL (network rule 01.12).
+  var cfg={};
+  try{var u=new URL(location.href);var dirty=false;['q','s','query','search'].forEach(function(k){if(u.searchParams.has(k)){u.searchParams.delete(k);dirty=true;}});if(dirty)cfg.page_location=u.toString();}catch(e){}
+  gtag('config','${GA_ID}',cfg);
   var s=document.createElement('script');
   s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${GA_ID}';
   document.head.appendChild(s);

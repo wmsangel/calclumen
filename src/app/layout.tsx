@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_TAGLINE,
+  other: { "google-adsense-account": "ca-pub-5535516142831006" },
   formatDetection: { telephone: false },
   appleWebApp: { capable: true, title: SITE_NAME, statusBarStyle: "default" },
   icons: {
