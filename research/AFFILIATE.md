@@ -154,3 +154,7 @@ Igor Zagorodnyi — info@calclumen.com — https://calclumen.com
   налоговые формы вводит владелец).
 - Логика размещения: ниже блока «How it works», только на налоговых страницах; Upgrade (кредит) с этих страниц снят (группа TAX
   имеет приоритет над FINANCIAL).
+
+## CJ 05.12: отказы и статус
+CJ отказал (стандартное not approved): Barclays US Online Savings (4931276), TaxSlayer (5273914), AAA, 1Password, TicketSmarter, M&M's, TrainPal. У calclumen: pending TurboTax 1905878 и TaxAct 4110283; declined MRC, FreeTaxUSA, Barclays, TaxSlayer. Не ставить, не подавать повторно до роста трафика. Keeper (HasOffers) — аккаунт «Account Not Active», оффер снят с сайта (03.12).
+
