@@ -73,6 +73,7 @@ export const CLUSTERS: Partial<Record<CategoryId, CalcCluster[]>> = {
         "rule-of-72-calculator",
         "cd-calculator",
         "inflation-calculator",
+        "coast-fire-calculator",
       ],
     },
     {
