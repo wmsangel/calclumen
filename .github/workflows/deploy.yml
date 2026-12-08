@@ -53,6 +53,10 @@ jobs:
         if: steps.check.outputs.skip != 'true'
         run: npm ci
 
+      - name: Test (math, registry, content rules)
+        if: steps.check.outputs.skip != 'true'
+        run: npx vitest run
+
       - name: Date calculators from git history
         if: steps.check.outputs.skip != 'true'
         run: node scripts/calc-updated.mjs

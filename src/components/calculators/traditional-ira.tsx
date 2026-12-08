@@ -11,7 +11,7 @@ export function TraditionalIraCalculator() {
   const [currentAge, setCurrentAge] = useState("30");
   const [retirementAge, setRetirementAge] = useState("65");
   const [currentBalance, setCurrentBalance] = useState("10000");
-  const [annualContribution, setAnnualContribution] = useState("7000");
+  const [annualContribution, setAnnualContribution] = useState("7500");
   const [annualReturn, setAnnualReturn] = useState("7");
   const [currentTaxRate, setCurrentTaxRate] = useState("22");
   const [retirementTaxRate, setRetirementTaxRate] = useState("15");

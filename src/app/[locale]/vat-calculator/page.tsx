@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { getCalc } from "@/lib/calculators/registry";
@@ -36,6 +37,17 @@ const content: CalcContent = {
     "Type the VAT rate or tap a preset (20%, 5% or 0%).",
     "Read the VAT amount, net price and gross price.",
   ],
+  extra: (
+    <p className="text-[var(--ink-soft)] leading-relaxed">
+      VAT is only part of a sole trader&apos;s bill. To see Income Tax, National Insurance and the 31 January and 31
+      July amounts, use the{" "}
+      <Link href="/en/uk-self-assessment-tax-calculator" className="prose-link">
+        UK Self Assessment calculator
+      </Link>
+      .
+    </p>
+  ),
+  sources: [{ label: "GOV.UK — VAT rates", url: "https://www.gov.uk/vat-rates" }],
   faq: [
     {
       q: "How do I remove VAT from a gross price?",
@@ -43,7 +55,7 @@ const content: CalcContent = {
     },
     {
       q: "What are the standard UK VAT rates?",
-      a: "The standard rate is 20%, the reduced rate is 5% (used for things like domestic energy) and the zero rate is 0% (used for most food and children's clothing). Other countries set their own rates.",
+      a: "The standard rate is 20% and covers most goods and services. The reduced rate is 5%, for example on home energy and children's car seats. The zero rate is 0%, for example on most food and children's clothes. Other countries set their own rates.",
     },
     {
       q: "What is the difference between net and gross?",

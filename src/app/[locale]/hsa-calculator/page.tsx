@@ -36,6 +36,9 @@ const content: CalcContent = {
     "Add your federal tax bracket and state income tax rate, and tick payroll if you contribute through work.",
     "Enter your current balance, the years until you need the money and an expected return to project growth.",
   ],
+  sources: [
+    { label: "IRS Rev. Proc. 2025-19 — 2026 HSA contribution limits and HDHP definition", url: "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf" },
+  ],
   faq: [
     {
       q: "What is the HSA contribution limit for 2026?",

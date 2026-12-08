@@ -100,6 +100,7 @@ export const CLUSTERS: Partial<Record<CategoryId, CalcCluster[]>> = {
         "income-tax-calculator",
         "quarterly-estimated-tax-calculator",
         "1099-vs-w2-calculator",
+        "uk-self-assessment-tax-calculator",
         "self-employment-tax-calculator",
         "paycheck-calculator",
         "bonus-tax-calculator",

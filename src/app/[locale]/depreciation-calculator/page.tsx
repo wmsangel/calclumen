@@ -36,6 +36,9 @@ const content: CalcContent = {
     "For straight-line or declining balance, add the salvage value and useful life; for MACRS, choose the IRS property class.",
     "Read the first-year deduction and the full year-by-year schedule of depreciation and book value.",
   ],
+  sources: [
+    { label: "IRS Publication 946 — How To Depreciate Property", url: "https://www.irs.gov/publications/p946" },
+  ],
   faq: [
     {
       q: "What's the difference between straight-line and MACRS?",

@@ -36,6 +36,9 @@ const content: CalcContent = {
     "Set your expected annual return and the capital-gains tax rate you'd otherwise pay.",
     "Read your projected tax-free balance and the tax you save versus a taxable account.",
   ],
+  sources: [
+    { label: "IRS IR-2025-111 — 2026 IRA limit and income phase-out ranges", url: "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" },
+  ],
   faq: [
     {
       q: "Why is a Roth IRA withdrawal tax-free?",
@@ -47,7 +50,7 @@ const content: CalcContent = {
     },
     {
       q: "Does this enforce the annual contribution limit?",
-      a: "No. The IRS sets an annual Roth IRA contribution limit (with a higher catch-up limit from age 50) and phases out eligibility at higher incomes. The calculator uses whatever contribution you enter, so make sure your amount is within the current limit for your situation.",
+      a: "No. For 2026 the IRS limit for IRA contributions is $7,500, plus a $1,100 catch-up from age 50, and Roth eligibility phases out between $153,000 and $168,000 of modified AGI for single filers and $242,000 and $252,000 for married filing jointly. The calculator uses whatever contribution you enter, so check that it is within your limit.",
     },
     {
       q: "Roth IRA or traditional IRA / 401(k)?",

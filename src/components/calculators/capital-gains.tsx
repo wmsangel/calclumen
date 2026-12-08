@@ -4,28 +4,9 @@ import { useState } from "react";
 import { CURRENCIES, formatMoney } from "@/lib/format";
 import { Field, Stat, ToolCard } from "@/components/ui";
 import { MultiBar } from "@/components/chart";
+import { capitalGainsTax, type GainStatus as Status } from "@/lib/math/capital-gains";
 
 const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
-
-type Status = "single" | "mfj" | "hoh";
-
-// 2025 federal brackets. Each entry is [income at which the rate starts, rate].
-const LTCG: Record<Status, [number, number][]> = {
-  single: [[0, 0], [48350, 0.15], [533400, 0.2]],
-  mfj: [[0, 0], [96700, 0.15], [600050, 0.2]],
-  hoh: [[0, 0], [64750, 0.15], [566700, 0.2]],
-};
-const ORDINARY: Record<Status, [number, number][]> = {
-  single: [[0, 0.1], [11925, 0.12], [48475, 0.22], [103350, 0.24], [197300, 0.32], [250525, 0.35], [626350, 0.37]],
-  mfj: [[0, 0.1], [23850, 0.12], [96950, 0.22], [206700, 0.24], [394600, 0.32], [501050, 0.35], [751600, 0.37]],
-  hoh: [[0, 0.1], [17000, 0.12], [64850, 0.22], [103350, 0.24], [197300, 0.32], [250500, 0.35], [626350, 0.37]],
-};
-
-function rateFor(table: [number, number][], income: number): number {
-  let r = table[0][1];
-  for (const [threshold, rate] of table) if (income >= threshold) r = rate;
-  return r;
-}
 
 export function CapitalGainsCalculator() {
   const [basis, setBasis] = useState("10000");
@@ -63,9 +44,9 @@ export function CapitalGainsCalculator() {
   if (valid) {
     gain = sp - cb;
     const gainPos = Math.max(0, gain);
-    fedRate =
-      holding === "long" ? rateFor(LTCG[status], inc) : rateFor(ORDINARY[status], inc);
-    fedTax = gainPos * fedRate;
+    const fed = capitalGainsTax({ gain: gainPos, otherTaxableIncome: inc, holding, status });
+    fedRate = fed.averageRate;
+    fedTax = fed.tax;
     stateTax = gainPos * (sr / 100);
     totalTax = fedTax + stateTax;
     netProfit = gain - totalTax;
@@ -130,7 +111,7 @@ export function CapitalGainsCalculator() {
             <option value="hoh">Head of household</option>
           </select>
         </Field>
-        <Field label="Annual taxable income">
+        <Field label="Taxable income before this gain">
           <input
             className="field"
             type="number"
@@ -159,7 +140,7 @@ export function CapitalGainsCalculator() {
         <Stat
           label={
             valid
-              ? `Federal tax (${holding === "long" ? "long" : "short"}-term, ${Math.round(fedRate * 100)}%)`
+              ? `Federal tax (${holding === "long" ? "long" : "short"}-term, ${(fedRate * 100).toFixed(1)}% average)`
               : "Federal tax"
           }
           value={valid ? formatMoney(fedTax, currency) : "—"}

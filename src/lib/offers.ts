@@ -140,7 +140,7 @@ const EASEUS: Offer = {
   network: "indoleads",
   name: "EaseUS",
   blurb:
-    "Recover lost files, manage disks and back up data — trusted by 100M+ users.",
+    "Recover lost files, manage disks and back up data.",
   url: "https://i0x.xyz/6a885f89c22cd",
   cta: "Get EaseUS",
   badge: "20% OFF",
@@ -340,6 +340,8 @@ const CURRENCY_SLUGS = new Set(["currency-converter"]);
 // Self-employed / 1099 tax intent → Keeper (tax filing), not a personal loan.
 const TAX_SLUGS = new Set([
   "quarterly-estimated-tax-calculator",
+  // UK page: US lending offers would be irrelevant, so it takes the (empty) tax group.
+  "uk-self-assessment-tax-calculator",
   "1099-vs-w2-calculator",
   "self-employment-tax-calculator",
   "income-tax-calculator",

@@ -36,6 +36,9 @@ const content: CalcContent = {
     "Enter your current week of pregnancy (1–42).",
     "Optionally add your current weight to see your gain so far and whether it's on track.",
   ],
+  sources: [
+    { label: "Institute of Medicine — Weight Gain During Pregnancy: Reexamining the Guidelines (2009)", url: "https://www.ncbi.nlm.nih.gov/books/NBK32813/" },
+  ],
   faq: [
     {
       q: "How much weight should I gain during pregnancy?",

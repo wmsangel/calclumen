@@ -28,13 +28,16 @@ export async function generateMetadata({
 const content: CalcContent = {
   intro: [
     "This solar panel calculator estimates how many panels your home needs, how big the system would be, what it costs and how long it takes to pay for itself. It works back from your actual power bill: your monthly cost and rate give your usage, and the local peak sun hours and panel wattage set how much a system has to produce to cover it.",
-    "The result folds in the things that make real systems smaller than the sticker math suggests — a loss factor for the inverter, wiring and heat — and the things that make them cheaper, like the 30% US federal tax credit. You get a realistic panel count, system size in kilowatts, installed cost before and after the credit, and a payback period in years.",
+    "The result folds in the things that make real systems smaller than the sticker math suggests — a loss factor for the inverter, wiring and heat — and it applies no federal tax credit: the 30% US Residential Clean Energy Credit is not available for property placed in service after December 31, 2025. You get a panel count, system size in kilowatts, installed cost and a payback period in years.",
   ],
   steps: [
     "Enter your average monthly electricity bill and your rate per kWh.",
     "Set the panel wattage and the peak sun hours for your area (roughly 4–6 in much of the US).",
     "Add the installed cost per watt and the share of your bill you want to offset.",
-    "Read the panel count, system size, cost after the tax credit and payback period.",
+    "Read the panel count, system size, installed cost and payback period.",
+  ],
+  sources: [
+    { label: "IRS — Residential Clean Energy Credit (page last reviewed 23 November 2026)", url: "https://www.irs.gov/credits-deductions/residential-clean-energy-credit" },
   ],
   faq: [
     {
@@ -47,11 +50,11 @@ const content: CalcContent = {
     },
     {
       q: "How is the payback period calculated?",
-      a: "It's the installed cost after the 30% federal tax credit divided by your annual bill savings. Real payback also depends on electricity price inflation, net-metering rules and any state or utility incentives, which can shorten it further.",
+      a: "It's the installed cost divided by your annual bill savings. Real payback also depends on electricity price inflation, net-metering rules and any state or utility incentives, which can shorten it further.",
     },
     {
-      q: "Does this include the federal tax credit?",
-      a: "Yes. The 'cost after tax credit' figure and the payback period apply the 30% US residential clean-energy credit. Incentives change and vary by country and state, so treat it as an estimate and confirm what applies to you.",
+      q: "Is there still a 30% federal solar tax credit in 2026?",
+      a: "Not for home systems. The IRS states that the 30% Residential Clean Energy Credit applied to property installed from 2022 through December 31, 2025 and is not available for property placed in service after that date. This calculator therefore shows the full installed cost. State and utility incentives may still apply; check them separately.",
     },
   ],
 };

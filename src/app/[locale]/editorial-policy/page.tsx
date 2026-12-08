@@ -32,7 +32,7 @@ export default async function Page({
   return (
     <div className="mx-auto max-w-3xl px-5 py-10">
       <h1 className="display text-3xl sm:text-4xl">Editorial policy</h1>
-      <p className="text-[var(--ink-soft)] text-sm mt-2">Last updated: November 14, 2026</p>
+      <p className="text-[var(--ink-soft)] text-sm mt-2">Last updated: December 8, 2026</p>
 
       <p className="text-[var(--ink-soft)] leading-relaxed mt-6">
         {SITE_NAME} publishes calculators, not opinions. A calculator is only
@@ -43,12 +43,11 @@ export default async function Page({
 
       <h2 className="text-xl font-semibold mt-8 mb-2">Who writes and reviews the calculators</h2>
       <p className="text-[var(--ink-soft)] leading-relaxed mt-3">
-        Every calculator on this site is designed, coded and reviewed by{" "}
+        The site is published and maintained by{" "}
         <Link href={`/${locale}/about#${AUTHOR.id}`} className="prose-link">
           {AUTHOR.name}
         </Link>
-        , a software developer based in {AUTHOR.location} who has built financial
-        and measurement tools for the web since 2010. We do not employ a staff of
+        , a software developer based in {AUTHOR.location}. We do not employ a staff of
         licensed financial, tax or medical professionals, and we say so plainly:
         our pages explain published formulas and official figures, they do not
         give individual advice. See the{" "}
@@ -63,15 +62,15 @@ export default async function Page({
         <li>
           <strong>Formulas</strong> are the standard, published ones: loan
           amortization, compound interest, the Mifflin-St Jeor equation, the US
-          Navy body-fat method, Naegele&rsquo;s rule, and so on. Each calculator
-          page has a &ldquo;How it works&rdquo; section that states the formula
-          and what it does not model.
+          Navy body-fat method, Naegele&rsquo;s rule, and so on. Pages that depend
+          on official figures state the method, what it does not model and the
+          sources used.
         </li>
         <li>
           <strong>Tax rates, limits and thresholds</strong> come from the primary
           source — IRS publications and revenue procedures, the Social Security
           Administration, HMRC and gov.uk — and the tax year is named on the page.
-          We link the source next to the figure.
+          The sources are linked on the same page.
         </li>
         <li>
           <strong>Unit factors</strong> follow the International System of Units
@@ -105,9 +104,9 @@ export default async function Page({
         <Link href={`/${locale}/contact`} className="prose-link">
           contact page
         </Link>{" "}
-        or the feedback button on any calculator. We reply to every report, fix
-        confirmed errors in the next release (normally within a few days) and
-        add a test so the same mistake cannot come back.
+        or the feedback button on any calculator. Confirmed errors
+        are fixed in a following release, with a test where one can catch the
+        same mistake again.
       </p>
 
       <h2 className="text-xl font-semibold mt-8 mb-2">Advertising and independence</h2>

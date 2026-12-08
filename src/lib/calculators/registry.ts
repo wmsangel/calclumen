@@ -23,6 +23,8 @@ export interface CategoryDef {
 }
 
 export interface CalcDef {
+  /** Usable on the site but excluded from search and the sitemap. */
+  noindex?: boolean;
   /** URL slug — page lives at /[locale]/<slug> */
   slug: string;
   category: CategoryId;
@@ -818,6 +820,16 @@ export const calculators: CalcDef[] = [
     isNew: true,
   },
   {
+    slug: "uk-self-assessment-tax-calculator",
+    category: "finance",
+    title: "UK Self Assessment",
+    heading: "UK Self Assessment Tax & Payments on Account Calculator",
+    description:
+      "Estimate your 2026/27 UK Self Assessment bill: Income Tax, Class 4 NIC and payments on account, with 31 January and 31 July amounts for sole traders.",
+    keywords: ["self assessment tax calculator", "payments on account calculator", "self employed tax calculator uk", "hmrc payment on account", "class 4 national insurance calculator", "sole trader tax calculator 2026/27", "balancing payment calculator"],
+    isNew: true,
+  },
+  {
     slug: "extra-payment-calculator",
     category: "finance",
     title: "Extra Payment",
@@ -924,6 +936,8 @@ export const calculators: CalcDef[] = [
   // ── Auto ───────────────────────────────────────────────────
   {
     slug: "car-maintenance-cost-calculator",
+    // Out of search until the default prices have a published source (2026-12-08).
+    noindex: true,
     category: "auto",
     title: "Car Maintenance Cost",
     heading: "Car Maintenance Cost Calculator",
@@ -1397,7 +1411,7 @@ export const calculators: CalcDef[] = [
     title: "Solar panel",
     heading: "Solar Panel Calculator",
     description:
-      "Estimate how many solar panels you need, the system size and cost, and the payback period — worked back from your power bill, with the 30% tax credit.",
+      "Estimate how many solar panels you need, the system size and cost, and the payback period, worked back from your monthly power bill and local sun hours.",
     keywords: [
       "solar panel calculator",
       "how many solar panels do i need",

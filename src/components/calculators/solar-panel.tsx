@@ -8,9 +8,6 @@ const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
 
 // Real-world losses (inverter, wiring, heat, soiling) — a standard ~20% derate.
 const PERFORMANCE_RATIO = 0.8;
-// US federal residential clean-energy credit (ITC) as of 2026.
-const TAX_CREDIT = 0.3;
-
 export function SolarPanelCalculator() {
   const [bill, setBill] = useState("180");
   const [rate, setRate] = useState("0.17");
@@ -44,7 +41,6 @@ export function SolarPanelCalculator() {
   let panels = NaN;
   let systemKW = NaN;
   let cost = NaN;
-  let costAfterCredit = NaN;
   let annualSavings = NaN;
   let payback = NaN;
   let monthlyKWh = NaN;
@@ -57,9 +53,8 @@ export function SolarPanelCalculator() {
     const actualW = panels * pw;
     systemKW = actualW / 1000;
     cost = actualW * cpw;
-    costAfterCredit = cost * (1 - TAX_CREDIT);
     annualSavings = ((b * 12) * off) / 100;
-    payback = annualSavings > 0 ? costAfterCredit / annualSavings : NaN;
+    payback = annualSavings > 0 ? cost / annualSavings : NaN;
   }
 
   return (
@@ -147,10 +142,6 @@ export function SolarPanelCalculator() {
           value={valid ? formatMoney(cost, currency) : "—"}
         />
         <Stat
-          label="Cost after 30% tax credit"
-          value={valid ? formatMoney(costAfterCredit, currency) : "—"}
-        />
-        <Stat
           label="Annual bill savings"
           value={valid ? formatMoney(annualSavings, currency) : "—"}
         />
@@ -159,7 +150,7 @@ export function SolarPanelCalculator() {
           value={
             valid && Number.isFinite(payback) ? `${payback.toFixed(1)} yrs` : "—"
           }
-          sub={valid ? "after the tax credit" : undefined}
+          sub={valid ? "installed cost ÷ yearly savings" : undefined}
         />
         <Stat
           label="Monthly usage"
@@ -170,8 +161,9 @@ export function SolarPanelCalculator() {
       <p className="mt-4 text-sm text-[var(--ink-soft)]">
         Estimates use a {Math.round((1 - PERFORMANCE_RATIO) * 100)}% loss factor
         for inverter, wiring and heat. Actual output depends on your roof, shade
-        and local rates. The cost assumes the 30% US federal tax credit; check
-        current incentives for your situation.
+        and local rates. Replace the cost per watt with your installer&apos;s quote.
+        No US federal credit is applied: it is not available for systems placed in
+        service after December 31, 2025.
       </p>
     </ToolCard>
   );

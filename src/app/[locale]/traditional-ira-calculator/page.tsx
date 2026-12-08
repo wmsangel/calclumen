@@ -36,6 +36,10 @@ const content: CalcContent = {
     "Set your tax rate now and your expected tax rate in retirement.",
     "Read the projected balance, its after-tax value, your contributions and the tax-deferred growth.",
   ],
+  sources: [
+    { label: "IRS IR-2025-111 — 2026 IRA limit and income phase-out ranges", url: "https://www.irs.gov/newsroom/401k-limit-increases-to-24500-for-2026-ira-limit-increases-to-7500" },
+    { label: "IRS — Required minimum distributions", url: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds" },
+  ],
   faq: [
     {
       q: "How is a Traditional IRA taxed?",
@@ -47,7 +51,7 @@ const content: CalcContent = {
     },
     {
       q: "How much can I contribute to a Traditional IRA?",
-      a: "The IRS sets an annual limit that changes over time, with an extra catch-up amount once you reach 50. Contribution deductibility can also phase out at higher incomes if you're covered by a workplace plan. Check the current year's IRS limits before maximizing.",
+      a: "For 2026 the IRS limit is $7,500, with a $1,100 catch-up once you reach 50. If you are covered by a workplace plan, the deduction phases out between $81,000 and $91,000 of modified AGI for single filers and between $129,000 and $149,000 for married filing jointly.",
     },
     {
       q: "What are required minimum distributions (RMDs)?",

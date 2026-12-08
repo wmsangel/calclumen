@@ -11,7 +11,7 @@ export function RothIraCalculator() {
   const [currentAge, setCurrentAge] = useState("30");
   const [retirementAge, setRetirementAge] = useState("65");
   const [currentBalance, setCurrentBalance] = useState("10000");
-  const [annualContribution, setAnnualContribution] = useState("7000");
+  const [annualContribution, setAnnualContribution] = useState("7500");
   const [annualReturn, setAnnualReturn] = useState("7");
   const [taxRate, setTaxRate] = useState("15");
   const [currency, setCurrency] = useState("USD");

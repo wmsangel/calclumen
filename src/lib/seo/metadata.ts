@@ -11,6 +11,8 @@ interface PageMetaArgs {
   keywords?: string[];
   /** Use the title as-is (skip the "· SiteName" template) — for the home page. */
   absoluteTitle?: boolean;
+  /** Keep the page usable but out of search results. */
+  noindex?: boolean;
 }
 
 /** Build consistent metadata (canonical, OG, Twitter, social image) for a page. */
@@ -21,6 +23,7 @@ export function pageMetadata({
   description,
   keywords,
   absoluteTitle = false,
+  noindex = false,
 }: PageMetaArgs): Metadata {
   const url = absUrl(locale, path);
   const ogImage = `${SITE_URL}/api/og?title=${encodeURIComponent(
@@ -30,6 +33,7 @@ export function pageMetadata({
     title: absoluteTitle ? { absolute: title } : title,
     description,
     keywords,
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
       // Single-language site today; declare en-US + x-default so search

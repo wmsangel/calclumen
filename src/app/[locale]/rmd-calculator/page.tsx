@@ -36,6 +36,10 @@ const content: CalcContent = {
     "Read your required minimum distribution for the year, and the IRS distribution period used.",
     "Take at least that amount by the deadline to avoid the penalty.",
   ],
+  sources: [
+    { label: "IRS — Required minimum distributions (page last reviewed 8 April 2026)", url: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds" },
+    { label: "IRS Publication 590-B — Uniform Lifetime Table", url: "https://www.irs.gov/publications/p590b" },
+  ],
   faq: [
     {
       q: "At what age do RMDs start?",

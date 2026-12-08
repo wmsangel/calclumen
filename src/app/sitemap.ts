@@ -66,6 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
     // Calculator pages
     for (const calc of calculators) {
+      if (calc.noindex) continue;
       entries.push({
         url: absUrl(locale, calc.slug),
         changeFrequency: "monthly",

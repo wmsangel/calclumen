@@ -80,12 +80,9 @@ export default async function Page({
       <h2 id={AUTHOR.id} className="text-xl font-semibold mt-10 mb-2">Who makes {SITE_NAME}</h2>
       <p className="text-[var(--ink-soft)] leading-relaxed mt-3">
         {SITE_NAME} is built and maintained by <strong>{AUTHOR.name}</strong>, a
-        software developer based in {AUTHOR.location}. Igor has been building web
-        tools since 2010 and has published measurement, finance and productivity
-        utilities used by people in more than 100 countries. He writes the
-        formulas, codes the calculators, writes the automated tests and reviews
-        every page before it goes live; there is no content farm and no AI-written
-        filler behind the site. You can find his open-source work on{" "}
+        software developer based in {AUTHOR.location}. Calculator logic is written
+        as code and covered by automated tests that run before each release. The
+        author&rsquo;s code is on{" "}
         <a href={AUTHOR.github} rel="noopener me" target="_blank" className="prose-link">
           GitHub
         </a>

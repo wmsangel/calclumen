@@ -1,8 +1,7 @@
 import { defaultLocale, type Locale } from "@/lib/i18n/config";
 
 // ── Brand / domain ───────────────────────────────────────────────
-// TODO: set the final .com here once the domain is bought. Everything
-// (canonical URLs, sitemap, robots, JSON-LD) reads from these two.
+// Everything (canonical URLs, sitemap, robots, JSON-LD) reads from these two.
 export const SITE_NAME = "CalcLumen";
 export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://calclumen.com"

@@ -601,12 +601,12 @@ export const GUIDES: Guide[] = [
       { t: "h2", text: "The standard deduction" },
       {
         t: "p",
-        text: "Before brackets apply, most people subtract the standard deduction. For tax year 2024 it is $14,600 for single filers and $29,200 for married couples filing jointly. Only the income above the deduction — your taxable income — is taxed.",
+        text: "Before brackets apply, most people subtract the standard deduction. For tax year 2026 it is $16,100 for single filers and $32,200 for married couples filing jointly (IRS Rev. Proc. 2025-32). Only the income above the deduction — your taxable income — is taxed.",
       },
       { t: "h2", text: "A quick example" },
       {
         t: "p",
-        text: "Suppose a single filer earns $75,000. After the $14,600 deduction, $60,400 is taxable. The first $11,600 is taxed at 10%, the next band at 12%, and the remainder at 22%. That works out to roughly $8,300 in federal tax — an effective rate near 11%, even though the top bracket touched is 22%.",
+        text: "Suppose a single filer earns $75,000. After the $16,100 deduction, $58,900 is taxable. The first $12,400 is taxed at 10%, the band up to $50,400 at 12%, and the remaining $8,500 at 22%. That works out to $7,670 in federal tax, an effective rate of about 10%, even though the top bracket touched is 22%.",
       },
       {
         t: "callout",

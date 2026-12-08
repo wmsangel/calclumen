@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const calc = getCalc(SLUG)!;
-  return pageMetadata({ locale, path: SLUG, title: calc.heading, description: calc.description, keywords: calc.keywords });
+  return pageMetadata({ locale, path: SLUG, title: calc.heading, description: calc.description, keywords: calc.keywords, noindex: calc.noindex });
 }
 
 const content: CalcContent = {
@@ -28,7 +28,7 @@ const content: CalcContent = {
   ],
   methodology: [
     "Each service has a typical interval in miles and in months, and the calculator uses whichever comes first, as owner's manuals do: services per year = the larger of annual miles ÷ interval miles and 12 ÷ interval months. Yearly cost per service = typical price × services per year. Intervals follow the common manufacturer ranges — synthetic oil 5,000–10,000 miles (7,500 used here), brake fluid every two to three years, coolant about every five years, spark plugs 60,000–100,000 miles, tires about 50,000 miles. The next-due reading is the next multiple of the interval above the current odometer.",
-    "Prices are typical US shop prices for a mid-size gasoline sedan, scaled by vehicle class (compact ×0.9, SUV or truck ×1.2, luxury ×1.8), with brake wear reduced on hybrids (×0.7) and EVs (×0.6) because of regenerative braking, and engine-only services dropped for EVs. The repair reserve is a planning assumption per mile that rises with age — about 1¢ for cars under three years old, 2.5¢ for three to six, 4.5¢ for six to ten and 7¢ beyond (luxury ×1.6, EV ×0.8). Every figure is an estimate to budget with, not a quote; the real cost depends on your region, your shop and what your owner's manual specifies.",
+    "The default prices and the repair reserve are our own planning assumptions, not published survey data; the sources below do not set them. Prices are for a mid-size gasoline sedan, scaled by vehicle class (compact ×0.9, SUV or truck ×1.2, luxury ×1.8), with brake wear reduced on hybrids (×0.7) and EVs (×0.6) because of regenerative braking, and engine-only services dropped for EVs. The repair reserve is a planning assumption per mile that rises with age — about 1¢ for cars under three years old, 2.5¢ for three to six, 4.5¢ for six to ten and 7¢ beyond (luxury ×1.6, EV ×0.8). Every figure is an estimate to budget with, not a quote; the real cost depends on your region, your shop and what your owner's manual specifies.",
     "Not modelled: dealer versus independent-shop labor rates, regional price differences, warranty and free-maintenance plans, severe-service schedules (towing, short trips, dust), recalls, tire size and brand, collision repair, and fuel, insurance and depreciation, which are separate ownership costs.",
   ],
   sources: [
