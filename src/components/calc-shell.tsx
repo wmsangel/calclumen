@@ -192,9 +192,9 @@ export function CalcShell({
       </nav>
 
       <div className="mt-4 flex items-start justify-between gap-4">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 min-w-0">
           <CalcBadge calc={calc} size={26} tile={54} />
-          <h1 className="display text-3xl sm:text-4xl">{calc.heading}</h1>
+          <h1 className="display text-3xl sm:text-4xl min-w-0 break-words hyphens-auto">{calc.heading}</h1>
         </div>
         <div className="shrink-0 pt-1 flex items-center gap-2 no-print">
           <PrintButton />
