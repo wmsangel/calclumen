@@ -66,81 +66,16 @@ OneLink — настраиваем (шаги в #9); finance — построи�
    Следующая сверка — 03.11. `деньги`
    · **→сам** (внешний API + аппрувы откатываются → решать что убрать/завести; полное ревью)
 
-4. **План контента и фич до 06.12** (владелец 08.11 через диспетчера: «мало нового контента и функционала»). <!-- due:2026-12-08 --> <!-- crm:0mw8uw0xh94283c5af22baf07 -->
-   Правила: страницы только под спрос (GSC свой/соседей/конкуренты), у каждой — главный запрос, показы «до» и
-   донор внутри сети (иначе останется вне индекса, как сейчас: 1 клик/28д). Факт по данным (09.11): в GSC calclumen
-   показы только у тонких unit-страниц; у соседей финансовый спрос без калькулятора — iznkit (freelance tax estimator 2,
-   how to calculate freelance taxes 2, freelance/contractor rate 3), thecryptotools (crypto-DCA/interest/profit —
-   крипто, calclumen не строит по правилу «НЕ строить»), foldoutkit (amortization schedule in excel with extra payments 1).
-   Остальное — известные head-термы конкурентов, которых у нас нет («до» = 0 у нас, спрос внешний).
-   **КОНТЕНТ (2/нед, 8 страниц):**
-   | # | Страница | Главный запрос | До | Донор в сети | Срок |
-   |---|---|---|---|---|---|
-   | 1 | mortgage-points-calculator | mortgage points calculator / break even | 0 | izntools /t/mortgage-calculator (строка) + внутр. Mortgage & home | ✅ 09.11 (663ad39, прод 200) |
-   | 2 | quarterly-estimated-tax-calculator (1040-ES, safe harbor 100/110%) | estimated tax calculator / freelancer tax estimator | iznkit 2+2+1 | iznkit /en/guides/freelance-tax-explained | 15.11 |
-   | 3 | extra-payment-calculator (досрочные платежи по кредиту/ипотеке) | extra mortgage payment calculator | foldoutkit 1 | izntools /t/loan-calculator + iznkit what-is-compound-interest | 19.11 |
-   | 4 | travel-budget-calculator (стоимость поездки на человека/день) | travel budget calculator / trip cost | 0 | rightweekend /calendar/2027/ + costtrek digital-nomad-visa-guide | 22.11 |
-   | 5 | home-sale-proceeds-calculator (чистые деньги с продажи) | home sale proceeds calculator | 0 | iznkit /en/guides/how-to-calculate-rental-yield | 26.11 |
-   | 6 | investment-fee-calculator (expense ratio drag) | investment fee calculator / expense ratio | 0 | iznkit what-is-compound-interest + thecryptotools /exchanges/ | 29.11 |
-   | 7 | lump-sum-vs-annuity-calculator | lump sum vs annuity calculator | 0 | внутр. Retirement & investing; iznkit compound guide (PV) | 03.12 |
-   | 8 | credit-utilization-calculator | credit utilization calculator | 0 | ocrsnip credit-card statement→excel + внутр. credit-card-payoff | 06.12 |
-   Отклонено как дубль сетки: freelance-rate (есть izntools /t/hourly-rate-calculator), crypto-DCA (thecryptotools),
-   VAT-margin (iznkit margin-calculator), cost-of-living (costtrek).
-   **ФИЧИ (правило «результат под данные пользователя», ≥2 за месяц):**
-   | # | Фича | Кому | Запрос/сигнал | Оценка | Срок |
-   |---|---|---|---|---|---|
-   | F1 | Ссылка на расчёт: состояние → URL-параметры, кнопка «Copy link», префилл при открытии (все калькуляторы через CalcShell) | тем, кто шлёт сценарий партнёру/советнику; каждый результат становится ссылкой (помогает и бэклинкам) | прямого запроса нет; сигнал — шаринг = основной источник естественных ссылок | 2 дня | 20.11 |
-   | F2 | Экспорт таблиц по годам в CSV + печать/PDF (mortgage/loan/rent-vs-buy/compound/retirement) | тем, кто строит таблицу в Excel | foldoutkit «amortization schedule in excel… extra payments» (1), head-терм «amortization schedule excel» | 2 дня | 04.12 |
-   | F3 | Сравнение сценариев A/B (mortgage, loan) — если останется время | сравнивающим офферы | «compare mortgage offers» | 3 дня | бэклог дек. |
-   Задачи заведены в izn.crm 09.11 (по одной, со сроками). `контент` `фичи` · **→сам** (контент = продукт; фичи — нестандартный стек)
-   **НАЛОГОВЫЙ ХАБ SELF-EMPLOYED US/UK (владелец 12.11 через диспетчера; отчёт
-   side-session-notes/…/tax-hub-selfemployed-research-2026-11-12.md).** Как отдельный проект отклонён (14–16 мес до денег),
-   как раздел 3–5 страниц на calclumen — проходит. Спрос (Google Ads API, 12 мес): US «estimated tax payments» 27,1K,
-   «quarterly tax dates» 8,1K, «quarterly tax calculator» 3,6K (CPC $7,4), «1099 tax calculator» 22,2K, «1099 vs w2» 1,6K,
-   «irs penalty calculator» 2,4K; UK «self assessment tax calculator» 3,6K, «payments on account» 1,9K. Сезон янв–апр 2027 →
-   первые две страницы на проде к середине декабря. Правила: результат под ввод пользователя; формула + источники + год ставок
-   на странице; дисклеймер «не налоговая консультация»; автор/дата (YMYL); рекламный код не трогать до решения AdSense;
-   партнёрки ТОЛЬКО CJ/Awin (Payoneer) — Keeper/1-800Accountant (Awin 81243)/Gusto/Tide заводить лишь после «да» владельца
-   кнопкой у диспетчера. Страницы по моим дням (вт — контент, сб — фичи), суббота 14.11 и четверги аудита не заняты:
-   | # | Страница | Главный запрос (спрос/мес) | Источники ставок | Срок |
-   |---|---|---|---|---|
-   | ✅ T1 (17.11, 3a365ff) | quarterly-estimated-tax-calculator — 1040-ES 2026/27, safe harbor 90%/100%/110% (AGI>$150K), минус удержания W-2, штат flat % | quarterly/estimated tax calculator 3,6K+3,6K+1,6K | IRS Pub 505, Form 1040-ES 2026, Pub 15 | вт 17.11 (= бывший «Контент 2/8») |
-   | ✅ T3 (24/26.11, 018b1fc) | 1099-vs-w2-calculator — take-home: SE tax 15,3% (½ вычет), QBI 20%, станд. вычет 2026, брекеты, штат % | 1099 calculator 2,4K; 1099 vs w2 1,6K | IRS Pub 15/505, Rev. Proc. 2026 брекеты | вт 24.11 | <!-- crm:0mwd3lg6qf8d514764017b22a --> <!-- due:2026-11-24 -->
-   | T2 | tax-deadline-calendar — .ics под страну/штат/дату регистрации: IRS 15.04/15.06/15.09/15.01 + годовой + штатные; напоминания за 14/3 дня; UK 31.01/31.07 (+MTD-кварталы позже) | quarterly tax dates 8,1K; estimated tax dates 6,6K | IRS Pub 509, tax.state.*.gov | сб 28.11 (день фич — это файл-артефакт) | <!-- crm:0mwd3lfquba40d0720845d1f7 --> <!-- due:2026-12-05 -->
-   | T4 | uk-self-assessment-calculator — income tax + Class 4 (6%/2%, порог £12 570), payments on account (2×50% прошлого счёта), когда SA303 | self assessment tax calculator 3,6K; payments on account 1,9K | gov.uk rates 2026/27, HMRC SA guidance | вт 08.12 | <!-- crm:0mwd3lgkid45a2cc0b6926872 --> <!-- due:2026-12-08 -->
-   | T5 | irs-penalty-calculator — late filing 5%/мес (до 25%), late payment 0,5%/мес, underpayment по кварталам + проценты IRS за квартал (ставка по дате) | irs penalty calculator 2,4K; interest & penalties 3,6K | IRS Topic 653, Form 2210, IRS interest rates (кварт.) | вт 15.12 | <!-- crm:0mwd3lh1f9f5242fc97710395 --> <!-- due:2026-12-15 -->
-   **Решение владельца 12.11: 2 страницы/нед — вторник хаб, четверг страница контент-плана; четверговый аудит ужат до замеров
-   (индексация 7/28д, 302 диплинков, статус AdSense), полный разбор раз в 2 недели.** Итоговые даты (CRM обновлён):
-   вт 17.11 T1 quarterly · чт 19.11 3/8 extra-payment (+AdSense-тонкое переносится на сб 21.11) · сб 21.11 AdSense: тонкие
-   страницы + хабы · вт 24.11 T3 1099-vs-w2 · чт 26.11 ~~4/8 travel-budget~~ (закрыта 23.11, спрос 0 → IDEAS) → авто: car-maintenance-cost · сб 28.11 T2 .ics-календарь · вт 01.12 резерв <!-- crm:0mw8ug9c6270bb1948b5cc7ea closed 23.11 -->
-   (гейт AdSense / хаб Conversions) · чт 03.12 5/8 home-sale · сб 05.12 F2 экспорт CSV/PDF · вт 08.12 T4 UK self-assessment · <!-- crm:0mw8ug9o95c35bfe539780da3 --> <!-- due:2026-12-03 --> <!-- crm:0mw8ugbf0182dd7b5164b4613 --> <!-- due:2026-12-12 -->
-   чт 10.12 6/8 investment-fee (+ полный аудит) · сб 12.12 F1 ссылка на расчёт · вт 15.12 T5 irs-penalty · чт 17.12 7/8 <!-- crm:0mw8uga2zbfb945070341f750 --> <!-- due:2026-12-10 --> <!-- crm:0mw8ugb314982eea862ece1cf --> <!-- due:2026-12-19 -->
-   lump-sum-vs-annuity · чт 24.12 8/8 credit-utilization.
-   **ПЕНСИОННЫЕ КАЛЬКУЛЯТОРЫ (владелец 12.11; заметка retirement-calculators-check-2026-11-12.md) — январские вторники после
-   налогового хаба.** Ключевое наблюдение заметки: AI Overview стоит на всех 12 проверенных запросах и зовёт «посчитать в чате»
-   → выживают страницы с многолетней таблицей + экспортом, графиком, сценариями рядом, .ics-датами, ссылкой на расчёт — это
-   обязательная часть каждой страницы (и налоговых тоже; поэтому F1/F2 — фундамент). Партнёрки Empower ($76–100/лид, CJ/FlexOffers),
-   Betterment (CJ) — только после кнопки владельца. Не брать: общий retirement calculator (301K, крепость), 401k, Roth vs Traditional,
-   отдельный countdown (как режим). Задачи в CRM 12.11:
-   | # | Страница | Спрос/мес | Срок |
-   |---|---|---|---|
-   | R1 | rmd-calculator (апгрейд существующей: таблица RMD по возрастам, CSV, .ics 31.12/01.04) | 90,5K; топ-10 без IRS/Schwab/Fidelity | вт 05.01 |
-   | R2 | coast-fire-calculator (новая) | 18,1K, competition 0,02, CPC $3,98 | вт 12.01 |
-   | R3 | social-security-break-even-calculator 62/67/70 (новая) | 6,6K, CPC $5,77; сосед ss estimator 74K | вт 19.01 |
-   | R4 | retirement-withdrawal-calculator «how long will my savings last» 4/3,5/3% (новая) | 14,8K | вт 26.01 |
-   | R5 | fire-calculator (апгрейд: таблица по годам, сценарии, экспорт) | 14,8K | вт 02.02 |
-   | R6 | uk-state-pension-age-calculator (дата + .ics; countdown как режим) | UK, косвенно | вт 09.02 |
-
 
 
 **↓ Отложено до восстановления Google** (строить контент/менять инфру сейчас = впустую или рискованно):
 
-5. **⚠️ Гео take-home pay по штатам US + UK** — крупный programmatic, топ-CPM. <!-- due:2027-02-16 --> <!-- crm:0mvarrq8o1279508307ae45e6 -->
+4. **⚠️ Гео take-home pay по штатам US + UK** — крупный programmatic, топ-CPM. <!-- due:2027-02-16 --> <!-- crm:0mvarrq8o1279508307ae45e6 -->
    ⚠️ Сверка 16.10: базовые `income-tax-calculator` / `paycheck-calculator` / `salary-to-hourly`
    УЖЕ есть — открыт только **погеоштатный programmatic-слой** (сотни страниц типа
    /take-home-pay/california). Нужен источник налоговых данных по штатам + UK. ПОСЛЕ восстановления. `контент`
    · **→гибрид** (каркас: источник данных + шаблон + первый штат = сам; тираж на 50 штатов + UK = cursor)
-6. **Amazon OneLink мультигео UK/CA/AU** (владелец 19.10 — настраиваем; сейчас только .com/US): <!-- due:2026-12-22 --> <!-- crm:0mvarrq8ua90ba19fda461de0 -->
+5. **Amazon OneLink мультигео UK/CA/AU** (владелец 19.10 — настраиваем; сейчас только .com/US): <!-- due:2026-12-22 --> <!-- crm:0mvarrq8ua90ba19fda461de0 -->
    ⏸ **ПЕРЕНЕСЕНО на ~30.11 (владелец 31.10):** разбор партнёрок показал, что живых кликов на Amazon
    у calclumen почти нет → гео-ссылки сейчас ничего не дадут. Вернёмся, когда появятся реальные
    Amazon-клики / гео-трафик.
@@ -157,6 +92,7 @@ OneLink — настраиваем (шаги в #9); finance — построи�
 
 ## Сделано
 
+- **План контента и фич до 06.12** (08.12) <!-- crm:0mw8uw0xh94283c5af22baf07 -->
 - **AdSense — ОТКАЗ «Бесполезный контент» (10.11) → разбор и исправления, переподача не раньше 25.11** (01.12) <!-- crm:0mvarrq8hbf2369c33b1a6ddf -->
 - **Шаг 3+5 (сб 28.11)** (28.11) <!-- crm:0mwis9bwwdf77263fc5a862aa -->
 - **Шаг 2б (сб 21.11, = AdSense «тонкие»)** (22.11) <!-- crm:0mwis9b7000109856f8ae561f -->
