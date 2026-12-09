@@ -21,3 +21,7 @@
 - https://calclumen.com/en/vat-calculator
 
 Общий шаблон всех калькуляторов (перенос длинного заголовка на мобильном) — отдельного просмотра по страницам не требует.
+
+## 09.12
+- https://calclumen.com/en/investment-fee-calculator (новая)
+- https://calclumen.com/en/compound-interest-calculator (абзац со ссылкой)

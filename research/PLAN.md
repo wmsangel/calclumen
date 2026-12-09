@@ -211,6 +211,7 @@ _(последние ~2 недели)_
   К разбору 16.11 / сб: (1) edge-кэш HTML (Cache Rule «cache everything» для /en/* с учётом cookie-баннера, либо Cache API
   в OpenNext), (2) ужать HTML главной (не инлайнить весь реестр/RSC-пейлоад), (3) стабильность чанков между деплоями (vendor-чанк),
   (4) AdsBot 17% — пока AdSense на пересмотре смысла ограничивать нет (без Mediapartners реклама не пройдёт), пересмотреть после.
+- **09.12 (доп. задача диспетчера):** Keeper: кабинет «Account Not Active» → оффер и /go/keeper удалены из кода (404). **6/8 investment-fee-calculator** на проде (✅ <!-- crm:0mw8uga2zbfb945070341f750 -->): модель (1+r)(1−fee) как в SEC Investor Bulletin, дефолт = пример бюллетеня ($208 413 / $179 213), тест сверяет с цифрами бюллетеня; донор compound-interest-calculator.
 - **08.12, ответ владельца через диспетчера:** «Reviewed by» остаётся. До 22.12 копить список изменённых страниц в
   research/review-list.md и приложить его к отчёту 22.12.
 - **08.12 вт (ритм):** 6b8e97a — **T4 UK self-assessment** на проде (✅ <!-- crm:0mwd3lgkid45a2cc0b6926872 -->; ✅ план контента 0mw8uw0xh9; ✅ 0mw8ug9o95; ✅ 0mwpsudqf1; ✅ 0mwd3lfqub).
