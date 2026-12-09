@@ -25,3 +25,10 @@
 ## 09.12
 - https://calclumen.com/en/investment-fee-calculator (новая)
 - https://calclumen.com/en/compound-interest-calculator (абзац со ссылкой)
+
+## 10.12
+- https://calclumen.com/en/bmr-calculator
+- https://calclumen.com/en/target-heart-rate-calculator
+- https://calclumen.com/en/calories-burned-calculator
+- https://calclumen.com/en/ideal-weight-calculator
+- https://calclumen.com/en/due-date-calculator
