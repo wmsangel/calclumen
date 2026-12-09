@@ -36,6 +36,13 @@ const content: CalcContent = {
     "Optionally set an as-of date to see gestational age and trimester.",
     "Read your estimated due date, gestational age, trimester and conception date.",
   ],
+  methodology: [
+    "By convention the estimated due date is 280 days after the first day of the last menstrual period, the standard that ACOG, the American Institute of Ultrasound in Medicine and the Society for Maternal-Fetal Medicine describe in Committee Opinion 700 (2017). The same opinion says an early ultrasound can improve the accuracy of the date, and that the best obstetric estimate, not the last period alone, is the date used for clinical care.",
+    "This calculator uses only the date you enter and your cycle length. Your care provider may move the date after an ultrasound.",
+  ],
+  sources: [
+    { label: "ACOG Committee Opinion No. 700 — Methods for Estimating the Due Date, 2017", url: "https://pubmed.ncbi.nlm.nih.gov/28426621/" },
+  ],
   faq: [
     {
       q: "How is the due date calculated?",

@@ -36,6 +36,13 @@ const content: CalcContent = {
     "Enter how many minutes you exercised.",
     "Read the estimated calories burned, the hourly rate and the MET value.",
   ],
+  methodology: [
+    "Calories are estimated from MET values, the energy cost of an activity as a multiple of resting energy use. The values come from the Compendium of Physical Activities, whose 2011 update lists 821 activity codes, 68% of them with measured MET values; the rest are estimated from similar activities.",
+    "A MET value is an average for a typical adult. Your own burn depends on fitness, body composition, terrain and effort, so treat the result as an estimate.",
+  ],
+  sources: [
+    { label: "Ainsworth BE et al. — 2011 Compendium of Physical Activities: a second update of codes and MET values, Med Sci Sports Exerc 2011", url: "https://pubmed.ncbi.nlm.nih.gov/21681120/" },
+  ],
   faq: [
     {
       q: "How are calories burned calculated?",

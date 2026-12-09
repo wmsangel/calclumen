@@ -36,6 +36,13 @@ const content: CalcContent = {
     "Enter your height in the chosen units.",
     "Read your average ideal weight, plus the individual Devine, Robinson, Miller and Hamwi estimates.",
   ],
+  methodology: [
+    "The four formulas are rules of thumb, not measurements of health. A review of their origin by Pai and Paloucek (Ann Pharmacother 2000) traces the Devine equations to an old rule built from height-weight tables and shows how similar the ideal-body-weight equations are to one another.",
+    "They depend only on height and sex. For a view that includes your build, compare the result with your BMI and waist measurement, and ask a clinician before setting a weight goal.",
+  ],
+  sources: [
+    { label: "Pai MP, Paloucek FP — The origin of the “ideal” body weight equations, Ann Pharmacother 2000", url: "https://pubmed.ncbi.nlm.nih.gov/10981254/" },
+  ],
   faq: [
     {
       q: "Which ideal weight formula should I use?",

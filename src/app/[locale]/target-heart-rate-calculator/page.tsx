@@ -36,6 +36,13 @@ const content: CalcContent = {
     "If you pick Karvonen, enter your resting heart rate, ideally measured just after waking.",
     "Read your maximum heart rate and the beats-per-minute range for each training zone.",
   ],
+  methodology: [
+    "The calculator uses the common estimate of maximum heart rate, 220 minus your age. A 2001 meta-analysis of 351 studies (18,712 people) by Tanaka and colleagues found a different line, 208 minus 0.7 times age, and concluded that the traditional equation underestimates maximum heart rate in older adults. A lab study of 514 healthy people gave nearly the same result (209 minus 0.7 times age).",
+    "Zones are percentages of that estimate, so they inherit its error: individual maximum heart rate varies, and a supervised test is the only way to measure it. Talk to a doctor before hard exercise if you have a heart condition.",
+  ],
+  sources: [
+    { label: "Tanaka H, Monahan KD, Seals DR — Age-predicted maximal heart rate revisited, J Am Coll Cardiol 2001", url: "https://pubmed.ncbi.nlm.nih.gov/11153730/" },
+  ],
   faq: [
     {
       q: "How is maximum heart rate calculated?",

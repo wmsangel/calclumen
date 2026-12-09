@@ -63,13 +63,11 @@ const SOURCE_BACKLOG = new Set([
   "auto-lease-calculator",
   "bac-calculator",
   "biweekly-mortgage-calculator",
-  "bmr-calculator",
   "body-fat-calculator",
   "break-even-calculator",
   "btu-calculator",
   "budget-calculator",
   "business-days-calculator",
-  "calories-burned-calculator",
   "car-affordability-calculator",
   "cd-calculator",
   "concrete-calculator",
@@ -83,7 +81,6 @@ const SOURCE_BACKLOG = new Set([
   "down-payment-calculator",
   "drywall-calculator",
   "dti-calculator",
-  "due-date-calculator",
   "electricity-cost-calculator",
   "emergency-fund-calculator",
   "fire-calculator",
@@ -95,7 +92,6 @@ const SOURCE_BACKLOG = new Set([
   "gravel-calculator",
   "height-converter",
   "hourly-to-salary-calculator",
-  "ideal-weight-calculator",
   "inflation-calculator",
   "insulation-calculator",
   "lease-vs-buy-calculator",
@@ -128,7 +124,6 @@ const SOURCE_BACKLOG = new Set([
   "square-footage-calculator",
   "stair-calculator",
   "student-loan-calculator",
-  "target-heart-rate-calculator",
   "temperature-converter",
   "tile-calculator",
   "timesheet-calculator",
@@ -137,7 +132,7 @@ const SOURCE_BACKLOG = new Set([
   "water-intake-calculator",
   "weight-converter",
 ]);
-const BACKLOG_CEILING = 78;
+const BACKLOG_CEILING = 73;
 
 const page = (slug: string) => readFileSync(join(SRC, "app", "[locale]", slug, "page.tsx"), "utf8");
 

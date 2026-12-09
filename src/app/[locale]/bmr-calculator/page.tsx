@@ -36,6 +36,14 @@ const content: CalcContent = {
     "Enter your height and weight in the chosen units.",
     "Read your BMR from the Mifflin-St Jeor equation, with the Harris-Benedict estimate for comparison.",
   ],
+  methodology: [
+    "The Mifflin-St Jeor equation comes from a 1990 study of 498 healthy adults whose resting energy expenditure was measured by indirect calorimetry. In that study the 1919 Harris-Benedict equations overestimated measured expenditure by 5%. The revised Harris-Benedict equation shown for comparison is the 1984 re-analysis by Roza and Shizgal.",
+    "Both are estimates for healthy adults and ignore muscle mass, which is why two people of the same height, weight and age can differ. The Roza and Shizgal paper itself reports that the Harris-Benedict equations are unreliable in malnourished patients.",
+  ],
+  sources: [
+    { label: "Mifflin MD et al. — A new predictive equation for resting energy expenditure in healthy individuals, Am J Clin Nutr 1990", url: "https://pubmed.ncbi.nlm.nih.gov/2305711/" },
+    { label: "Roza AM, Shizgal HM — The Harris Benedict equation reevaluated, Am J Clin Nutr 1984", url: "https://pubmed.ncbi.nlm.nih.gov/6741850/" },
+  ],
   faq: [
     {
       q: "What is the Mifflin-St Jeor BMR formula?",
