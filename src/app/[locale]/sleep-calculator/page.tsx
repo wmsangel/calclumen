@@ -22,6 +22,8 @@ export async function generateMetadata({
     title: calc.heading,
     description: calc.description,
     keywords: calc.keywords,
+    // Heuristics without a published source; out of search until rewritten (2026-12-10).
+    noindex: calc.noindex,
   });
 }
 

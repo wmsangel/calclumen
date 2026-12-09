@@ -1122,6 +1122,8 @@ export const calculators: CalcDef[] = [
   },
   {
     slug: "macro-calculator",
+    // Out of search until the figures have a published source (2026-12-10).
+    noindex: true,
     category: "health",
     title: "Macros",
     heading: "Macronutrient (Macro) Calculator",
@@ -1178,6 +1180,8 @@ export const calculators: CalcDef[] = [
   },
   {
     slug: "water-intake-calculator",
+    // Out of search until the figures have a published source (2026-12-10).
+    noindex: true,
     category: "health",
     title: "Water intake",
     heading: "Daily Water Intake Calculator",
@@ -1803,6 +1807,8 @@ export const calculators: CalcDef[] = [
   },
   {
     slug: "sleep-calculator",
+    // Out of search until the figures have a published source (2026-12-10).
+    noindex: true,
     category: "health",
     title: "Sleep / bedtime",
     heading: "Sleep Calculator",
