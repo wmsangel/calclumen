@@ -41,14 +41,13 @@ describe("gate matrix (network rule 20.11)", () => {
 });
 
 describe("goDestination (sub-id calclumen-<page>)", () => {
-  it("keeper → aff_sub; indoleads offer → p1; admitad offer → subid", () => {
-    expect(goDestination("keeper", "self-employment-tax-calculator")).toContain("aff_sub=calclumen-self-employment-tax-calculator");
+  it("indoleads offer → p1; admitad offer → subid", () => {
     expect(goDestination("upgrade", "loan-calculator")).toContain("p1=calclumen-loan-calculator");
     expect(goDestination("qustodio", "due-date-calculator")).toContain("subid=calclumen-due-date-calculator");
   });
   it("missing or invalid label falls back to home; unknown id → null", () => {
-    expect(goDestination("keeper", null)).toContain("aff_sub=calclumen-home");
-    expect(goDestination("keeper", "bad label!")).toContain("aff_sub=calclumen-home");
+    expect(goDestination("upgrade", null)).toContain("p1=calclumen-home");
+    expect(goDestination("upgrade", "bad label!")).toContain("p1=calclumen-home");
     expect(goDestination("nope", "x")).toBeNull();
   });
   it("amazon item gets the tag and ascsubtag", () => {
@@ -60,16 +59,16 @@ describe("goDestination (sub-id calclumen-<page>)", () => {
 
 describe("click-time token", () => {
   const now = Date.UTC(2026, 10, 28, 12, 0, 0);
-  const url = new URL("https://x" + goUrl("keeper", "loan-calculator", now));
+  const url = new URL("https://x" + goUrl("qustodio", "loan-calculator", now));
   const t = url.searchParams.get("t"), k = url.searchParams.get("k");
   it("fresh token validates; wrong id/slug fails", () => {
-    expect(goTokenValid("keeper", "loan-calculator", t, k, now + 60_000)).toBe(true);
+    expect(goTokenValid("qustodio", "loan-calculator", t, k, now + 60_000)).toBe(true);
     expect(goTokenValid("upgrade", "loan-calculator", t, k, now)).toBe(false);
-    expect(goTokenValid("keeper", "other", t, k, now)).toBe(false);
+    expect(goTokenValid("qustodio", "other", t, k, now)).toBe(false);
   });
   it("stale (>15 min), bare and forged tokens fail", () => {
-    expect(goTokenValid("keeper", "loan-calculator", t, k, now + 901_000)).toBe(false);
-    expect(goTokenValid("keeper", "loan-calculator", null, null, now)).toBe(false);
-    expect(goTokenValid("keeper", "loan-calculator", t, "abc", now)).toBe(false);
+    expect(goTokenValid("qustodio", "loan-calculator", t, k, now + 901_000)).toBe(false);
+    expect(goTokenValid("qustodio", "loan-calculator", null, null, now)).toBe(false);
+    expect(goTokenValid("qustodio", "loan-calculator", t, "abc", now)).toBe(false);
   });
 });

@@ -67,6 +67,7 @@ export const CLUSTERS: Partial<Record<CategoryId, CalcCluster[]>> = {
         "hsa-calculator",
         "capital-gains-tax-calculator",
         "compound-interest-calculator",
+        "investment-fee-calculator",
         "annuity-calculator",
         "roi-calculator",
         "rental-property-calculator",

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { getCalc } from "@/lib/calculators/registry";
@@ -41,6 +42,16 @@ const content: CalcContent = {
     "Total interest is the final balance minus everything you put in. Choosing a higher compounding frequency raises the result slightly; the difference between monthly and daily compounding is small compared with the effect of the rate and the time.",
     "Not modelled: taxes on interest or gains, fees, inflation (see the inflation calculator), and returns that vary from year to year. Real investment returns are not a fixed rate.",
   ],
+  extra: (
+    <p className="text-[var(--ink-soft)] leading-relaxed">
+      Returns are reduced by fund fees every year. To see how much a 0.25% or a 1.00% expense ratio takes from the same
+      balance, use the{" "}
+      <Link href="/en/investment-fee-calculator" className="prose-link">
+        investment fee calculator
+      </Link>
+      .
+    </p>
+  ),
   sources: [
     { label: "U.S. SEC Investor.gov — Compound interest", url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" },
     { label: "FDIC — Understanding deposit interest and APY", url: "https://www.fdic.gov/resources/consumers/consumer-news/" },

@@ -291,24 +291,8 @@ const TECH: OfferGroup = {
 };
 
 
-// Keeper (HasOffers direct program, owner account aff_id 2191, offer 25):
-// $50 CPA per free-trial start. Served through our /go/keeper cloak so the page
-// label travels as aff_sub (see next.config redirects) and crawlers stay off
-// the raw tracking link. US tax-season intent only. Since 28.11 no partner URL is
-// written into HTML at all (click-time token, src/lib/gotoken.ts).
-const KEEPER: Offer = {
-  id: "keeper",
-  name: "Keeper",
-  network: "hasoffers",
-  blurb:
-    "Tax filing built for freelancers and 1099 workers: it finds write-offs in your bank transactions, estimates quarterly payments and files your return. Free trial.",
-  url: "https://keepertax.go2cloud.org/aff_c?offer_id=25&aff_id=2191",
-  cta: "Try Keeper free",
-};
-
-// Keeper disabled 03.12: tracking link returns HTTP 404 (go2cloud offer 25 / aff 2191)
-// — worked 20.11, dead since; re-enable (offers: [KEEPER]) once the HasOffers
-// account/offer is confirmed live. TAX with no offers renders nothing.
+// Keeper (HasOffers) removed 09.12: the partner account shows "Account Not Active"
+// and no network of ours uses it. TAX with no offers renders nothing.
 const TAX: OfferGroup = {
   label: "File your taxes with",
   offers: [],
@@ -353,6 +337,7 @@ const TAX_SLUGS = new Set([
 // loan offer, so these override the finance→FINANCIAL default below).
 const INVESTING_SLUGS = new Set([
   "compound-interest-calculator",
+  "investment-fee-calculator",
   "annuity-calculator",
   "roi-calculator",
   "rule-of-72-calculator",
@@ -423,4 +408,4 @@ export function offersForCalc(calc: CalcDef): OfferGroup | null {
 }
 
 /** Every offer by id — the /go route resolves destinations from here. */
-export const ALL_OFFERS: Offer[] = [UPGRADE, QUSTODIO, NORDVPN, LENOVO, PUREVPN, COURSERA, OPENART, EASEUS, ADGUARD, PROHOSTER, NORDPASS, ENVATO, NOTION, INSTAREM, TRADINGVIEW, KEYCENSE, BLUETTI, VEVOR, COSTWAY, MACPAW, KEEPER];
+export const ALL_OFFERS: Offer[] = [UPGRADE, QUSTODIO, NORDVPN, LENOVO, PUREVPN, COURSERA, OPENART, EASEUS, ADGUARD, PROHOSTER, NORDPASS, ENVATO, NOTION, INSTAREM, TRADINGVIEW, KEYCENSE, BLUETTI, VEVOR, COSTWAY, MACPAW];

@@ -830,6 +830,16 @@ export const calculators: CalcDef[] = [
     isNew: true,
   },
   {
+    slug: "investment-fee-calculator",
+    category: "finance",
+    title: "Investment fee",
+    heading: "Investment Fee Calculator (Expense Ratio)",
+    description:
+      "Compare two funds' annual fees: see how an expense ratio compounds over 5 to 40 years, the dollars lost to fees and a year-by-year balance table.",
+    keywords: ["investment fee calculator", "expense ratio calculator", "fund fee calculator", "mutual fund fee calculator", "etf expense ratio calculator", "how much do fees cost over time", "advisory fee calculator"],
+    isNew: true,
+  },
+  {
     slug: "extra-payment-calculator",
     category: "finance",
     title: "Extra Payment",
