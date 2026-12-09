@@ -11,3 +11,5 @@
 **10.12:** источники на 5 страницах здоровья; в бэклоге остались BAC, body-fat, one-rep-max, water-intake, sleep, macro, ovulation (эвристики без источника).
 
 **Не ждёт владельца / ждёт:** Keeper — кабинет «Account Not Active», ответ поддержки в задаче 0mx73bz3v9; Amazon OneLink — действие владельца, срок 22.12.
+
+- 10.12 (вечер): water-intake, sleep, macro в noindex и вне sitemap до переписывания (17.12/22.12).
