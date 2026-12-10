@@ -16,6 +16,7 @@ import {
 } from "@/lib/programmatic/datasize";
 import { AdSlot } from "@/components/ad-slot";
 import { ToolEvents } from "@/components/tool-events";
+import { PageSources } from "@/components/page-sources";
 import { Stat, ToolCard } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -25,6 +26,12 @@ export function generateStaticParams() {
     SIZE_PAGES.map((p) => ({ locale, slug: p.slug })),
   );
 }
+
+const NIST_DATA = [
+  { label: "NIST \u2014 Prefixes for binary multiples", url: "https://physics.nist.gov/cuu/Units/binary.html" },
+];
+const NIST_DATA_NOTE =
+  "Both conventions come from the NIST definitions of the SI and binary prefixes: decimal kilo, mega and giga are powers of 1000, while kibi, mebi and gibi are powers of 1024 (for example 1 MiB = 1 048 576 bytes).";
 
 export async function generateMetadata({
   params,
@@ -207,6 +214,8 @@ export default async function Page({
           handles bits, bytes, KB, MB, GB, TB and PB.
         </p>
       </section>
+
+      <PageSources sources={NIST_DATA} note={NIST_DATA_NOTE} />
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Frequently asked questions</h2>

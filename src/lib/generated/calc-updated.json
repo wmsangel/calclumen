@@ -77,7 +77,7 @@
   "life-insurance-calculator": "2026-09-28",
   "loan-calculator": "2026-11-14",
   "ltv-calculator": "2026-08-24",
-  "macro-calculator": "2026-08-15",
+  "macro-calculator": "2026-12-10",
   "margin-markup-calculator": "2026-08-17",
   "mileage-reimbursement-calculator": "2026-12-08",
   "mortgage-calculator": "2026-11-14",
@@ -121,7 +121,7 @@
   "self-employment-tax-calculator": "2026-11-14",
   "set-partitions-calculator": "2026-08-26",
   "simple-interest-calculator": "2026-08-18",
-  "sleep-calculator": "2026-08-17",
+  "sleep-calculator": "2026-12-10",
   "solar-panel-calculator": "2026-12-08",
   "speed-converter": "2026-08-24",
   "square-footage-calculator": "2026-08-15",
@@ -140,6 +140,6 @@
   "unit-price-calculator": "2026-08-20",
   "vat-calculator": "2026-12-08",
   "volume-converter": "2026-08-24",
-  "water-intake-calculator": "2026-08-15",
+  "water-intake-calculator": "2026-12-10",
   "weight-converter": "2026-08-21"
 }

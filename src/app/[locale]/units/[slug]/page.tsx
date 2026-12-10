@@ -20,6 +20,7 @@ import {
 import { getCalc } from "@/lib/calculators/registry";
 import { AdSlot } from "@/components/ad-slot";
 import { ToolEvents } from "@/components/tool-events";
+import { PageSources } from "@/components/page-sources";
 import { Stat, ToolCard } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -47,6 +48,12 @@ function worked(conv: UnitConversion, value: number, resultStr: string) {
   const offAbs = formatNumber(Math.abs(off), 4);
   return `${value} × ${factorStr} ${off > 0 ? "+" : "−"} ${offAbs} = ${resultStr}`;
 }
+
+const NIST_UNITS = [
+  { label: "NIST Guide to the SI, Appendix B.8: Factors for units listed alphabetically", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" },
+];
+const NIST_UNITS_NOTE =
+  "Conversion factors are the exact or published values in the NIST Guide to the SI, Appendix B (for example 1 inch = 2.54 cm, 1 yard = 0.9144 m, 1 mile = 1.609344 km, 1 pound = 0.45359237 kg). Temperature uses the standard Fahrenheit and Celsius relation.";
 
 export async function generateMetadata({
   params,
@@ -289,6 +296,8 @@ export default async function Page({
           </section>
         );
       })()}
+
+      <PageSources sources={NIST_UNITS} note={NIST_UNITS_NOTE} />
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Frequently asked questions</h2>

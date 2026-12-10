@@ -61,7 +61,6 @@ const SOURCE_BACKLOG = new Set([
   "529-calculator",
   "apy-calculator",
   "auto-lease-calculator",
-  "bac-calculator",
   "biweekly-mortgage-calculator",
   "body-fat-calculator",
   "break-even-calculator",
@@ -132,7 +131,7 @@ const SOURCE_BACKLOG = new Set([
   "water-intake-calculator",
   "weight-converter",
 ]);
-const BACKLOG_CEILING = 73;
+const BACKLOG_CEILING = 72;
 
 const page = (slug: string) => readFileSync(join(SRC, "app", "[locale]", slug, "page.tsx"), "utf8");
 

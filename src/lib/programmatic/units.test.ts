@@ -55,3 +55,30 @@ describe("reverseConv and typesForConverter", () => {
     expect(typesForConverter("not-a-converter")).toEqual([]);
   });
 });
+
+describe("NIST SP 811 Appendix B anchors (source shown on the pages)", () => {
+  // 1 unit of "from" expressed in "to"; exact definitions from NIST Appendix B.8.
+  const cases: [string, number][] = [
+    ["inches-to-cm", 2.54],
+    ["inches-to-mm", 25.4],
+    ["yards-to-meters", 0.9144],
+    ["miles-to-km", 1.609344],
+    ["lbs-to-kg", 0.45359237],
+    ["sqft-to-sqm", 0.09290304],
+  ];
+  it.each(cases)("%s uses the NIST factor", (id, nist) => {
+    expect(unit(id).factor).toBeCloseTo(nist, 9);
+  });
+  it("derived reciprocals agree with NIST within rounding", () => {
+    expect(unit("kg-to-lbs").factor).toBeCloseTo(1 / 0.45359237, 8);
+    expect(unit("km-to-miles").factor).toBeCloseTo(1 / 1.609344, 8);
+    expect(unit("cm-to-inches").factor).toBeCloseTo(1 / 2.54, 8);
+    expect(unit("meters-to-yards").factor).toBeCloseTo(1 / 0.9144, 8);
+    expect(unit("sqm-to-sqft").factor).toBeCloseTo(1 / 0.09290304, 6);
+    expect(unit("kph-to-mph").factor).toBeCloseTo(1 / 1.609344, 8);
+  });
+  it("temperature uses 9/5 and 32", () => {
+    expect(convertUnit(100, unit("celsius-to-fahrenheit"))).toBeCloseTo(212, 6);
+    expect(convertUnit(212, unit("fahrenheit-to-celsius"))).toBeCloseTo(100, 6);
+  });
+});

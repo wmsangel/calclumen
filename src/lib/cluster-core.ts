@@ -3,6 +3,9 @@
 // Oct 2026 — are index,follow + in the sitemap; the rest of each cluster stays
 // noindex,follow. List frozen in research/index-core-2026-11-16.md. Success test
 // 2027-01-05: Google impressions on these URLs, otherwise the clusters are closed.
+// 2026-12-10 rebuild: added the pages that reached >=20 Bing impressions in the
+// 28 days to 2026-12-04 (positions 6-10) and now carry a visible NIST source line.
+// Nothing was removed before the 2027-01-05 test.
 export type CoreCluster = "units" | "data" | "combinations";
 
 export const CLUSTER_CORE: Record<CoreCluster, string[]> = {
@@ -10,15 +13,22 @@ export const CLUSTER_CORE: Record<CoreCluster, string[]> = {
     "120-sqm-to-sqft",
     "14-inches-to-mm",
     "148-cm-to-inches",
+    "150-sqm-to-sqft",
+    "1500-sqft-to-sqm",
     "191-cm-to-inches",
+    "200-sqm-to-sqft",
     "22-fahrenheit-to-celsius",
     "35-celsius-to-fahrenheit",
     "35-kg-to-lbs",
+    "35-kph-to-mph",
+    "37-inches-to-cm",
+    "40-yards-to-meters",
     "45-celsius-to-fahrenheit",
     "49-lbs-to-kg",
     "50-kg-to-lbs",
     "58-km-to-miles",
     "61-meters-to-yards",
+    "63-fahrenheit-to-celsius",
     "67-miles-to-km",
     "68-inches-to-cm",
     "69-miles-to-km",
@@ -35,6 +45,7 @@ export const CLUSTER_CORE: Record<CoreCluster, string[]> = {
     "2000-kb-to-mb",
     "250-gb-to-mb",
     "32-gb-to-mb",
+    "4000-kb-to-mb",
     "5-tb-to-gb",
     "512-mb-to-kb",
     "64-gb-to-mb",

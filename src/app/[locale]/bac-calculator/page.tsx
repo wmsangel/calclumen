@@ -36,6 +36,17 @@ const content: CalcContent = {
     "Enter how many hours ago you had your first drink.",
     "Read your estimated BAC, whether it's over the 0.08% limit, and roughly how long until it clears.",
   ],
+  methodology: [
+    "The estimate uses Widmark's equation: grams of alcohol divided by body weight times the distribution ratio r, minus an hourly elimination amount. The calculator uses r = 0.68 for men and 0.55 for women, the values used in the Washington State Patrol's Widmark worked examples. A forensic toxicology presentation (Mozayani) gives the same figures as averages, 0.68 ± 0.17 for men and 0.55 ± 0.11 for women, so individual values differ a lot.",
+    "Elimination is fixed at 0.015% per hour. The same presentation reports an average of about 0.018% per hour with a range of 0.009% to 0.035%, so this setting is on the slow side for most people and the clearing time shown is more likely too long than too short. One standard drink counts as 14 grams of pure alcohol, the US definition from NIAAA.",
+    "The result is a population estimate. It ignores food, drinking speed, medication and body composition, and it is not a measurement. Never use it to decide whether you can drive.",
+  ],
+  sources: [
+    { label: "Gullberg R — Widmark's Equation, Washington State Patrol Breath Test Program, 2002", url: "https://wsp.wa.gov/breathtest/docs/webdms/Studies_Articles/Widmarks%20Equation%2003-07-2002.pdf" },
+    { label: "Mozayani A — Widmark equation, r values and elimination rates (NIST presentation)", url: "https://www.nist.gov/file/383406" },
+    { label: "NIAAA — What is a standard drink? (14 grams of pure alcohol)", url: "https://www.niaaa.nih.gov/alcohols-effects-health/what-standard-drink" },
+    { label: "CDC — Impaired driving (legal BAC limit 0.08 g/dL in most states, 0.05 in Utah)", url: "https://www.cdc.gov/impaired-driving/about/index.html" },
+  ],
   faq: [
     {
       q: "How is BAC calculated?",
@@ -47,11 +58,11 @@ const content: CalcContent = {
     },
     {
       q: "How long does it take for BAC to reach zero?",
-      a: "Your body eliminates alcohol at roughly 0.015% BAC per hour, and that rate can't be sped up by coffee, water or a cold shower. So a BAC of 0.08% takes about 5–6 hours to clear. The calculator shows an estimate for both reaching the legal limit and reaching zero.",
+      a: "This calculator assumes 0.015% BAC per hour, a value used in forensic worked examples. Measured averages are a little higher, about 0.018% per hour, and range from about 0.009% to 0.035% between people, so your own rate can be faster or slower. Coffee, water or a cold shower do not speed it up. At the assumed rate a BAC of 0.08% takes about 5 hours to clear. The calculator shows an estimate for both reaching the legal limit and reaching zero.",
     },
     {
       q: "Is a BAC under 0.08% safe to drive?",
-      a: "No. 0.08% is the US legal limit for driving, not a safety threshold — meaningful impairment of reaction time and judgment begins well below it, and many countries set the limit at 0.05% or lower. The safest BAC for driving is 0.00%.",
+      a: "No. Most US states set the legal limit for driving at 0.08 g/dL and Utah at 0.05 g/dL (CDC), and the CDC notes that impairment starts at lower levels. The limit is a legal line, not a safety threshold. The safest BAC for driving is 0.00%.",
     },
     {
       q: "How accurate is this estimate?",

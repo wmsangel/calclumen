@@ -16,6 +16,7 @@ import {
 } from "@/lib/programmatic/combinations";
 import { AdSlot } from "@/components/ad-slot";
 import { ToolEvents } from "@/components/tool-events";
+import { PageSources } from "@/components/page-sources";
 import { Stat, ToolCard } from "@/components/ui";
 
 export const dynamicParams = false;
@@ -25,6 +26,12 @@ export function generateStaticParams() {
     CHOOSE_PAGES.map((p) => ({ locale, slug: p.slug })),
   );
 }
+
+const NIST_COMB = [
+  { label: "NIST Digital Library of Mathematical Functions, section 26.3: Binomial coefficients", url: "https://dlmf.nist.gov/26.3" },
+];
+const NIST_COMB_NOTE =
+  "The count is the binomial coefficient C(n, k) = n! / (k! (n - k)!), which counts the ways to choose k items from n when order does not matter.";
 
 export async function generateMetadata({
   params,
@@ -197,6 +204,8 @@ export default async function Page({
           computes nCr and nPr for any n and k.
         </p>
       </section>
+
+      <PageSources sources={NIST_COMB} note={NIST_COMB_NOTE} />
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Frequently asked questions</h2>
