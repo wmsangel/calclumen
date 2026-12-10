@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Field, Segmented, Stat, ToolCard } from "@/components/ui";
-import { estimateBac, LEGAL, weightKgFromInput, type Sex } from "@/lib/math/bac";
+import { estimateBac, LEGAL, LEGAL_UTAH, soberRange, weightKgFromInput, type Sex } from "@/lib/math/bac";
 
 type Units = "kg" | "lb";
 
@@ -28,12 +28,10 @@ export function BacCalculator() {
   let bac = NaN;
   let peak = NaN;
   let toSober = NaN; // hours until BAC = 0
-  let toLegal = NaN; // hours until BAC = 0.08
   if (valid) {
-    ({ bac, peak, toSober, toLegal } = estimateBac(sex, weightKg, d, h));
+    ({ bac, peak, toSober } = estimateBac(sex, weightKg, d, h));
   }
 
-  const over = valid && bac >= LEGAL;
   const fmtHrs = (x: number) => {
     const m = Math.round(x * 60);
     const hh = Math.floor(m / 60);
@@ -99,25 +97,35 @@ export function BacCalculator() {
           label="Estimated BAC"
           accent
           value={valid ? `${bac.toFixed(3)}%` : "—"}
+          sub={valid && bac === 0 ? "Fully eliminated (estimate)" : undefined}
+        />
+        <Stat
+          label="Estimate vs 0.08% (0.05% in Utah)"
+          value={
+            valid
+              ? bac >= LEGAL
+                ? "At or above 0.08%"
+                : bac >= LEGAL_UTAH
+                ? "Below 0.08%, above 0.05%"
+                : "Below 0.05%"
+              : "—"
+          }
           sub={
             valid
-              ? over
-                ? "Over the 0.08% US driving limit"
-                : bac > 0
-                ? "Under 0.08%, but impairment starts well below it"
-                : "Fully eliminated"
+              ? "Impairment starts at lower levels and this is only an estimate. Do not drive after drinking."
               : undefined
           }
         />
         <Stat
-          label="Legal to drive? (US 0.08%)"
-          value={valid ? (over ? "No" : bac > 0 ? "Under limit" : "Yes") : "—"}
-          sub={valid && over ? `~${fmtHrs(toLegal)} until under 0.08%` : undefined}
-        />
-        <Stat
-          label="Time until sober (BAC 0)"
+          label="Time until BAC 0"
           value={valid ? `~${fmtHrs(toSober)}` : "—"}
-          sub={valid ? "at ~0.015%/hour" : undefined}
+          sub={
+            valid && bac > 0
+              ? `at the assumed 0.015%/hour. Measured rates range from 0.035%/hour (~${fmtHrs(soberRange(bac).fastest)}) to 0.009%/hour (~${fmtHrs(soberRange(bac).slowest)}), so for some people it takes much longer.`
+              : valid
+              ? "at the assumed 0.015%/hour"
+              : undefined
+          }
         />
         <Stat
           label="Peak BAC (no elimination)"
@@ -128,9 +136,9 @@ export function BacCalculator() {
       <p className="mt-4 text-sm text-[var(--ink-soft)]">
         This is a rough Widmark-formula estimate, not a breathalyzer. Real BAC
         depends on food, medication, drinking pace, metabolism, hydration and
-        more, and the elimination rate varies by person. Impairment begins well
-        below 0.08%, and 0.05% or lower is the limit in many places. Never use
-        this to decide whether to drive — if you&apos;ve been drinking, don&apos;t.
+        more, and the elimination rate varies by person. Impairment begins below
+        the legal limit (0.08% in most US states, 0.05% in Utah). You can be
+        impaired at a lower number than shown. Never use this to decide whether to drive — if you&apos;ve been drinking, don&apos;t.
       </p>
     </ToolCard>
   );

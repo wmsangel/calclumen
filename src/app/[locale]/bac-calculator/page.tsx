@@ -34,7 +34,7 @@ const content: CalcContent = {
     "Choose your sex and enter your body weight (the formula uses them to estimate how alcohol distributes through your body).",
     "Enter the number of standard drinks you've had — one standard drink is about 12 oz of beer, 5 oz of wine or 1.5 oz of spirits.",
     "Enter how many hours ago you had your first drink.",
-    "Read your estimated BAC, whether it's over the 0.08% limit, and roughly how long until it clears.",
+    "Read your estimated BAC, whether it sits above or below 0.08% (0.05% in Utah), and roughly how long until it clears, with a range for slower and faster metabolism.",
   ],
   methodology: [
     "The estimate uses Widmark's equation: grams of alcohol divided by body weight times the distribution ratio r, minus an hourly elimination amount. The calculator uses r = 0.68 for men and 0.55 for women, the values used in the Washington State Patrol's Widmark worked examples. A forensic toxicology presentation (Mozayani) gives the same figures as averages, 0.68 ± 0.17 for men and 0.55 ± 0.11 for women, so individual values differ a lot.",
@@ -58,7 +58,7 @@ const content: CalcContent = {
     },
     {
       q: "How long does it take for BAC to reach zero?",
-      a: "This calculator assumes 0.015% BAC per hour, a value used in forensic worked examples. Measured averages are a little higher, about 0.018% per hour, and range from about 0.009% to 0.035% between people, so your own rate can be faster or slower. Coffee, water or a cold shower do not speed it up. At the assumed rate a BAC of 0.08% takes about 5 hours to clear. The calculator shows an estimate for both reaching the legal limit and reaching zero.",
+      a: "This calculator assumes 0.015% BAC per hour, a value used in forensic worked examples. Measured averages are a little higher, about 0.018% per hour, and range from about 0.009% to 0.035% between people, so your own rate can be faster or slower. Coffee, water or a cold shower do not speed it up. At the assumed rate a BAC of 0.08% takes about 5 hours to clear. The calculator shows the time to zero at the assumed rate and a range for the slowest and fastest measured rates.",
     },
     {
       q: "Is a BAC under 0.08% safe to drive?",

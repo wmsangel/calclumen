@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { estimateBac, LEGAL, weightKgFromInput } from "@/lib/math/bac";
+import { estimateBac, LEGAL, soberRange, weightKgFromInput } from "@/lib/math/bac";
 
 describe("estimateBac", () => {
   it("estimates about 0.053% for a 165 lb man, 3 drinks, 2 hours", () => {
@@ -29,5 +29,13 @@ describe("estimateBac", () => {
     expect(kg).toBe(75);
     expect(() => estimateBac("male", kg, 3, 2)).not.toThrow();
     expect(Number.isFinite(estimateBac("male", kg, 3, 2).bac)).toBe(true);
+  });
+});
+
+describe("soberRange", () => {
+  it("is slower at 0.009 than 0.035 per hour", () => {
+    const r = soberRange(0.063);
+    expect(r.fastest).toBeCloseTo(1.8, 5);
+    expect(r.slowest).toBeCloseTo(7, 5);
   });
 });
