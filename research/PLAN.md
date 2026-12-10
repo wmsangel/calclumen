@@ -30,7 +30,7 @@ OneLink — настраиваем (шаги в #9); finance — построи�
    rhythm/calclumen.com.md). Шаги и дни (ритм не ломаем: вт — налоговый хаб, чт — контент):
    - **Шаг 1 (16.11, сделано):** Removals стоп, сокращений нет, ядро записано. Предусловие шага 3 — отменить 3 prefix-Removals
      (units/data/combinations) в GSC (кто — см. вопрос диспетчеру).
-   - **Шаг 4 (чт 19.11 ✅ интерцепция включена; контроль crawl stats 03.12):** TTFB Googlebot 450 → <200 мс: OpenNext Cache API / edge-кэш HTML (рецепт сети: foundaday 14.11, <!-- due:2026-12-10 --> <!-- crm:0mwis99albfa94ccf616416c0 -->
+   - **Шаг 4 (чт 19.11 ✅ интерцепция включена; контроль crawl stats 03.12):** TTFB Googlebot 450 → <200 мс: OpenNext Cache API / edge-кэш HTML (рецепт сети: foundaday 14.11, <!-- due:2026-12-15 --> <!-- crm:0mwis99albfa94ccf616416c0 -->
      pawdget 18.11), проверка `cf-cache-status`/TTFB под UA Googlebot; контроль по crawl stats 03.12.
 2. **Мониторить возврат индексации и показов** — money-страницы висят «unknown»/«crawled, <!-- due:2026-12-15 --> <!-- crm:0mvarrq879483bda28298ad8b -->
    not indexed», показы ~0, кликов из поиска 0 (понижение). Все внутренние рычаги под обнаружение
