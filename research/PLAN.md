@@ -241,7 +241,7 @@ _(последние ~2 недели)_
   диплинки 3xx, **кроме Keeper: go2cloud offer 25 отдаёт 404 с ~21.11 (в браузере тоже) → оффер отключён на сайте (7e1945a), включить после проверки
   кабинета**; следующая сверка 10.12. Техника: CSP нет (маячок не блокируется), workers.dev 404, ads.txt на месте, deploy 100 %. **События:** tool_used 0 →
   подсказка «Pre-filled with an example — change any number» над калькулятором. **Страница 5/8** /en/home-sale-proceeds-calculator (7e1945a) ✅.
-  <!-- crm:0mwk66fae4ad70a65daf14f58 --> <!-- due:2026-12-22 --> <!-- crm:0mwlu1lxsc06ead10b69c955b --> <!-- due:2026-12-12 --> <!-- crm:0mwis99albfa94ccf616416c0 --> <!-- due:2026-12-15 -->
+  <!-- crm:0mwk66fae4ad70a65daf14f58 --> <!-- due:2027-01-06 --> <!-- crm:0mwlu1lxsc06ead10b69c955b --> <!-- due:2026-12-12 --> <!-- crm:0mwis99albfa94ccf616416c0 --> <!-- due:2026-12-15 -->
 - **01.12 вт (ритм):** d7360aa — **/en/car-maintenance-cost-calculator** + печатный log (решение владельца 23.11, CRM 0mwstsd2sd ✅);
   подпись студии теперь «Made by Igor Zagorodnyi» (nofollow noopener) + Person founder/author в JSON-LD главной. Разбор событий: GA4 сессии
   80–90/день 23–24.11 → 10/день к 30.11 (скачок был нерегулярный), tool_opened 63/7д, **tool_used 0/7д** → узкое место «открыли → пользовались»:
@@ -295,7 +295,7 @@ _(последние ~2 недели)_
   CRM-метки (одна задача — одна строка):
   - партнёрки AUTO/health <!-- crm:0mwlu1lxsc06ead10b69c955b --> <!-- due:2026-12-12 -->
   - CJ заявки/статусы <!-- crm:0mwiradegdd036c1819e9d329 --> <!-- due:2026-12-12 -->
-  - Media.net (владелец: письмо pubsales) <!-- crm:0mwk66fae4ad70a65daf14f58 --> <!-- due:2026-12-22 -->
+  - Media.net (владелец: письмо pubsales) <!-- crm:0mwk66fae4ad70a65daf14f58 --> <!-- due:2027-01-06 -->
   - НГ-оформление <!-- crm:0mwk84on5f63e93163fdf9c34 --> <!-- due:2026-12-05 -->
   - Keeper: клик с меткой в Performance → Sub ID <!-- crm:0mwopoelic80d7b6666a43d33 --> <!-- due:2026-12-04 -->
   - ✅ Next 16.4.6 (21.11) <!-- crm:0mwk91u252a07da96277b49ff -->
