@@ -36,6 +36,7 @@ export const CLUSTERS: Partial<Record<CategoryId, CalcCluster[]>> = {
         "pmi-calculator",
         "rent-affordability-calculator",
         "ltv-calculator",
+        "property-tax-calculator",
       ],
     },
     {
@@ -75,6 +76,10 @@ export const CLUSTERS: Partial<Record<CategoryId, CalcCluster[]>> = {
         "cd-calculator",
         "inflation-calculator",
         "coast-fire-calculator",
+        "fire-calculator",
+        "traditional-ira-calculator",
+        "cagr-calculator",
+        "dividend-calculator",
       ],
     },
     {
@@ -90,6 +95,7 @@ export const CLUSTERS: Partial<Record<CategoryId, CalcCluster[]>> = {
         "net-worth-calculator",
         "life-insurance-calculator",
         "simple-interest-calculator",
+        "apy-calculator",
       ],
     },
     {

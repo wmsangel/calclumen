@@ -6,6 +6,7 @@ import { Field, Stat, ToolCard } from "@/components/ui";
 import { NumberInput } from "@/components/number-input";
 import { AreaChart } from "@/components/chart";
 import { ResultActions } from "@/components/result-actions";
+import { DownloadCsv } from "@/components/download-csv";
 import { compareFees } from "@/lib/math/investment-fee";
 
 const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
@@ -62,6 +63,9 @@ export function InvestmentFeeCalculator() {
 
       {res ? (
         <div className="mt-6">
+          <div className="mb-3">
+            <DownloadCsv filename="investment-fee-balance-by-year" headers={["Year", "Fund A balance", "Fund B balance", "Gap (A minus B)"]} rows={res.a.path.map((v, i) => [i, v, res.b.path[i], v - res.b.path[i]])} />
+          </div>
           <div className="text-xs font-semibold uppercase tracking-wide text-[var(--ink-soft)] mb-2">Fund A balance by year</div>
           <AreaChart data={res.a.path} />
           <div className="mt-4 overflow-x-auto">

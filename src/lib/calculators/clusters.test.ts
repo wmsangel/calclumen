@@ -60,3 +60,13 @@ describe("clusterOfSlug", () => {
     expect(() => clusterOfSlug("@@@")).not.toThrow();
   });
 });
+
+describe("finance cluster coverage", () => {
+  it("every finance calculator belongs to a cluster", async () => {
+    const { calculators } = await import("@/lib/calculators/registry");
+    const missing = calculators
+      .filter((c) => c.category === "finance" && !clusterOfSlug(c.slug))
+      .map((c) => c.slug);
+    expect(missing).toEqual([]);
+  });
+});

@@ -5,6 +5,7 @@ import { CURRENCIES, formatMoney } from "@/lib/format";
 import { Field, Stat, ToolCard } from "@/components/ui";
 import { AreaChart, SplitBar } from "@/components/chart";
 import { ResultActions } from "@/components/result-actions";
+import { DownloadCsv } from "@/components/download-csv";
 import { NumberInput } from "@/components/number-input";
 import { readParam, syncParams } from "@/lib/share";
 import { balanceAt } from "@/lib/math/compound-interest";
@@ -143,6 +144,9 @@ export function CompoundInterestCalculator() {
               Growth over {years0} years
             </div>
             <AreaChart data={balances} />
+            <div className="mt-3">
+              <DownloadCsv filename="compound-interest-balance-by-year" headers={["Year", "Balance"]} rows={balances.map((b, i) => [i, b])} />
+            </div>
             <div className="mt-4">
               <SplitBar
                 a={totalContributions}

@@ -5,6 +5,7 @@ import { formatMoney } from "@/lib/format";
 import { Field, Stat, ToolCard } from "@/components/ui";
 import { NumberInput } from "@/components/number-input";
 import { ResultActions } from "@/components/result-actions";
+import { DownloadCsv } from "@/components/download-csv";
 import { extraPayment } from "@/lib/math/extra-payment";
 
 const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
@@ -117,8 +118,9 @@ export function ExtraPaymentCalculator() {
               </tbody>
             </table>
           </div>
-          <div className="mt-4">
+          <div className="mt-4 flex flex-wrap gap-2">
             <ResultActions summary={summary} />
+            <DownloadCsv filename="extra-payment-balance-by-year" headers={["Year", "Balance, scheduled only", "Balance, with extra payments"]} rows={Array.from({ length: maxYears }, (_, i) => [i + 1, res!.base.yearEndBalances[i] ?? 0, res!.withExtra.yearEndBalances[i] ?? 0])} />
           </div>
         </div>
       ) : null}

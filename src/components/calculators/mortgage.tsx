@@ -5,6 +5,7 @@ import { CURRENCIES, formatMoney, formatNumber } from "@/lib/format";
 import { Field, Stat, ToolCard } from "@/components/ui";
 import { AreaChart, SplitBar } from "@/components/chart";
 import { ResultActions } from "@/components/result-actions";
+import { DownloadCsv } from "@/components/download-csv";
 import { NumberInput } from "@/components/number-input";
 import { readParam, syncParams } from "@/lib/share";
 import { schedule } from "@/lib/math/mortgage";
@@ -214,6 +215,7 @@ export function MortgageCalculator() {
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
             <ResultActions summary={summary} />
+            <DownloadCsv filename="mortgage-yearly-schedule" headers={["Year", "Principal", "Interest", "Balance"]} rows={calc.rows.map((r) => [r.year, r.principal, r.interest, r.balance])} />
             <button
               type="button"
               className="text-sm font-medium text-[var(--accent)]"

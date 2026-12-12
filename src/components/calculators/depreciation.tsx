@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CURRENCIES, formatMoney } from "@/lib/format";
 import { schedule, type Method } from "@/lib/math/depreciation";
 import { Field, Segmented, Stat, ToolCard } from "@/components/ui";
+import { DownloadCsv } from "@/components/download-csv";
 
 const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
 
@@ -146,6 +147,12 @@ export function DepreciationCalculator() {
           sub={method === "macrs" ? "life + 1 (half-year)" : undefined}
         />
       </div>
+
+      {valid && rows.length > 0 ? (
+        <div className="mt-5">
+          <DownloadCsv filename="depreciation-schedule" headers={["Year", "Depreciation", "Accumulated", "Book value"]} rows={rows.map((r) => [r.year, r.dep, r.accum, r.book])} />
+        </div>
+      ) : null}
 
       {valid && rows.length > 0 ? (
         <div className="mt-5 overflow-x-auto rounded-xl border border-[var(--rule)]">

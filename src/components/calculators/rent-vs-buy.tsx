@@ -1,5 +1,6 @@
 "use client";
 
+import { DownloadCsv } from "@/components/download-csv";
 import { useState } from "react";
 import { formatMoney } from "@/lib/format";
 import { Field, Stat, ToolCard } from "@/components/ui";
@@ -161,6 +162,9 @@ export function RentVsBuyCalculator() {
           <h3 className="mb-2 text-sm font-medium text-[var(--ink)]">
             Net worth by year
           </h3>
+          <div className="mb-3">
+            <DownloadCsv filename="rent-vs-buy-net-worth" headers={["Year", "Buy net worth", "Rent net worth", "Difference (buy minus rent)"]} rows={r.years.map((y) => [y.year, y.buyNetWorth, y.rentNetWorth, y.buyNetWorth - y.rentNetWorth])} />
+          </div>
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-[var(--ink-soft)]">
