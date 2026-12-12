@@ -5,6 +5,7 @@ import { CURRENCIES, formatMoney } from "@/lib/format";
 import { Field, Stat, ToolCard } from "@/components/ui";
 import { AreaChart, SplitBar } from "@/components/chart";
 import { ResultActions } from "@/components/result-actions";
+import { DownloadCsv } from "@/components/download-csv";
 import { NumberInput } from "@/components/number-input";
 import { readParam, syncParams } from "@/lib/share";
 
@@ -195,8 +196,9 @@ export function RetirementSavingsCalculator() {
               />
             </div>
           </div>
-          <div className="mt-5">
+          <div className="mt-5 flex flex-wrap gap-2">
             <ResultActions summary={summary} />
+            <DownloadCsv filename="retirement-savings-balance-by-year" headers={["Age", "Projected balance"]} rows={balances.map((b, i) => [i === balances.length - 1 ? ra : ca + i, b])} />
           </div>
         </>
       ) : null}
