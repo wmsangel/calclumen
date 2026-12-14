@@ -19,8 +19,8 @@
 
 | Рекламодатель | CJ ID | Категория | Условия (из карточки) | 3-мес EPC | Куда ставить | Статус |
 |---|---|---|---|---|---|---|
-| **TurboTax (Intuit)** | 1905878 | Tax Services, US | TY25: 15% TurboTax Online (federal+state); сезон 01.01–15.04, пики до 15.02 и 1–15.04 | $30.59 | tax-хаб: quarterly-estimated-tax, 1099-vs-w2, irs-penalty, income-tax, self-employment-tax, bonus-tax | **PENDING** (подано 16.11, manual review) |
-| **TaxAct** | 4110283 | Tax Services, US | Sale 10% | $25.87 | те же tax-страницы (2-й вариант «file with…») | **PENDING** (подано 16.11) |
+| **TurboTax (Intuit)** | 1905878 | Tax Services, US | TY25: 15% TurboTax Online (federal+state); сезон 01.01–15.04, пики до 15.02 и 1–15.04 | $30.59 | tax-хаб: quarterly-estimated-tax, 1099-vs-w2, irs-penalty, income-tax, self-employment-tax, bonus-tax | **DECLINED 11.12** (CJ, manual review; повторно не подавать до роста трафика) |
+| **TaxAct** | 4110283 | Tax Services, US | Sale 10% | $25.87 | те же tax-страницы (2-й вариант «file with…») | **PENDING** (подано 16.11; в кабинете CJ 14.12 всё ещё в Pending Applications) |
 | **FreeTaxUSA** | 4526117 | Tax Services, US | 15% база, cookie 90 дней, co-branded LP; «lower approval odds» | $1.96 | бюджетный вариант под self-employed/1099 | **DECLINED** (авто-отказ сразу после подачи 16.11; переподать при росте трафика) |
 | **TaxSlayer** | 5273914 | Tax Services, US | 0–10% за e-file (classic/premium/SE), cookie 30 дней | $0.25 | резерв (низкий EPC) | **PENDING** (клик 16.11 проявился в списке 17.11 — CJ показывает заявку с задержкой до суток) |
 | Intuit Small Business (QuickBooks) | 2271086 | Productivity | Sale $55, lead $0–5 | $66.35 | self-employment-tax, 1099-vs-w2 (бухгалтерия для ИП) | кандидат, не в списке владельца |
@@ -158,3 +158,5 @@ Igor Zagorodnyi — info@calclumen.com — https://calclumen.com
 ## CJ 05.12: отказы и статус
 CJ отказал (стандартное not approved): Barclays US Online Savings (4931276), TaxSlayer (5273914), AAA, 1Password, TicketSmarter, M&M's, TrainPal. У calclumen: pending TurboTax 1905878 и TaxAct 4110283; declined MRC, FreeTaxUSA, Barclays, TaxSlayer. Не ставить, не подавать повторно до роста трафика. Keeper (HasOffers) — аккаунт «Account Not Active», оффер снят с сайта (03.12).
 
+
+- **14.12, статусы CJ (Chrome владельца, только чтение):** Active: GearUP 7804601, Surfshark 6282055, TicketNetwork 2288710 (под страницы calclumen не подходят, слотов нет). Declined (16): 1Password, AAA, Aeroflow, Ally Deposits, Barclays US Online Savings, Fat Brain Toys, **FreeTaxUSA**, Garrett Popcorn, Ghirardelli, M&M's, Mortgage Research Center, TaxSlayer, The Fruit Company, TicketSmarter, TrainPal, **TurboTax (11.12)**. Pending (12): **TaxAct 4110283** (единственная нужная нам заявка в ожидании), Aflac, andSons, Calendars.com, Ethel M, Gigsberg, Grandin Road, Hotel Chocolat, Invity.io, Lula's Garden, Peet's, UKLG_Travelodge. На сайте слотов и ссылок под отказавшие программы нет (`grep` по `src` пуст); повторно не подавать. Следующая сверка CJ: 22.12.
