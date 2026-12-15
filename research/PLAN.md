@@ -30,7 +30,7 @@ OneLink — настраиваем (шаги в #9); finance — построи�
    rhythm/calclumen.com.md). Шаги и дни (ритм не ломаем: вт — налоговый хаб, чт — контент):
    - **Шаг 1 (16.11, сделано):** Removals стоп, сокращений нет, ядро записано. Предусловие шага 3 — отменить 3 prefix-Removals
      (units/data/combinations) в GSC (кто — см. вопрос диспетчеру).
-   - **Шаг 4 (чт 19.11 ✅ интерцепция включена; контроль crawl stats 03.12):** TTFB Googlebot 450 → <200 мс: OpenNext Cache API / edge-кэш HTML (рецепт сети: foundaday 14.11, <!-- due:2026-12-17 --> <!-- crm:0mwis99albfa94ccf616416c0 -->
+   - ✅ **Шаг 4 (чт 19.11 ✅ интерцепция включена; контроль crawl stats 03.12):** TTFB Googlebot 450 → <200 мс: OpenNext Cache API / edge-кэш HTML (рецепт сети: foundaday 14.11, (закрыто 15.12 по замерам) <!-- crm:0mwis99albfa94ccf616416c0 -->
      pawdget 18.11), проверка `cf-cache-status`/TTFB под UA Googlebot; контроль по crawl stats 03.12.
 2. **Мониторить возврат индексации и показов** — money-страницы висят «unknown»/«crawled, <!-- due:2026-12-22 --> <!-- crm:0mvarrq879483bda28298ad8b -->
    not indexed», показы ~0, кликов из поиска 0 (понижение). Все внутренние рычаги под обнаружение
@@ -382,4 +382,4 @@ GitHub Actions deploy.yml на push в main); эконом-деплой (бат�
 ## 15.12 вт (ритм)
 - IRS penalty calculator на проде (/en/irs-penalty-calculator, tax hub 5/5). Своего спроса в GSC/Bing нет; страница плановая, в выдаче — калькуляторы Keeper, eFile, SuperMoney. Ставки IRS заданы по 31.12.2026: **после публикации ставки Q1 2027 добавить в src/lib/math/irs-penalty.ts**. `контент` <!-- due:2027-01-05 -->
 - События: unit-страницы получили поле «Convert another value» (tool_used{units}) и cta_click на полный конвертер; проверить эффект 22.12.
-- TTFB: сервер 0,13–0,2 с по замерам, crawl stats недоступны.
+- TTFB: сервер 0,13–0,2 с по замерам, задача закрыта; crawl stats смотреть, только если в GSC вырастет время ответа.
