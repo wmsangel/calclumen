@@ -18,6 +18,7 @@ import {
   type UnitConversion,
 } from "@/lib/programmatic/units";
 import { getCalc } from "@/lib/calculators/registry";
+import { UnitTry } from "@/components/unit-try";
 import { AdSlot } from "@/components/ad-slot";
 import { ToolEvents } from "@/components/tool-events";
 import { PageSources } from "@/components/page-sources";
@@ -186,6 +187,15 @@ export default async function Page({
             </strong>
             .
           </div>
+          <UnitTry
+            slug={slug}
+            factor={conv.factor}
+            offset={off}
+            precision={conv.precision}
+            fromLabel={fLabel}
+            toLabel={tLabel}
+            toolHref={`/${locale}/${tool ? conv.converterSlug : "unit-converter"}`}
+          />
         </ToolCard>
       </div>
 
