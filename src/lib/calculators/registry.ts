@@ -830,6 +830,16 @@ export const calculators: CalcDef[] = [
     isNew: true,
   },
   {
+    slug: "irs-penalty-calculator",
+    category: "finance",
+    title: "IRS late penalty",
+    heading: "IRS Late Filing & Payment Penalty Calculator",
+    description:
+      "Estimate IRS penalties for filing or paying late: failure-to-file, failure-to-pay, the 60-day minimum and daily interest on unpaid tax.",
+    keywords: ["irs penalty calculator", "late filing penalty calculator", "failure to file penalty", "failure to pay penalty", "irs interest calculator", "late tax payment penalty", "irs underpayment penalty"],
+    isNew: true,
+  },
+  {
     slug: "investment-fee-calculator",
     category: "finance",
     title: "Investment fee",

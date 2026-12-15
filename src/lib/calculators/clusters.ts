@@ -118,6 +118,7 @@ export const CLUSTERS: Partial<Record<CategoryId, CalcCluster[]>> = {
         "sales-tax-calculator",
         "vat-calculator",
         "tip-calculator",
+        "irs-penalty-calculator",
       ],
     },
   ],

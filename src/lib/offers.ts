@@ -323,6 +323,7 @@ const EDUCATION_SLUGS = new Set(["gpa-calculator", "grade-calculator"]);
 const CURRENCY_SLUGS = new Set(["currency-converter"]);
 // Self-employed / 1099 tax intent → Keeper (tax filing), not a personal loan.
 const TAX_SLUGS = new Set([
+  "irs-penalty-calculator",
   "quarterly-estimated-tax-calculator",
   // UK page: US lending offers would be irrelevant, so it takes the (empty) tax group.
   "uk-self-assessment-tax-calculator",

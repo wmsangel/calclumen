@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n/config";
 import { getCalc } from "@/lib/calculators/registry";
@@ -90,6 +91,13 @@ export default async function Page({
   return (
     <CalcShell locale={locale} slug={SLUG} content={content}>
       <QuarterlyEstimatedTaxCalculator />
+      <p className="mt-6 text-sm text-[var(--ink-soft)] leading-relaxed">
+        Already filed or paid late? The{" "}
+        <Link href={`/${locale}/irs-penalty-calculator`} className="prose-link">
+          IRS penalty calculator
+        </Link>{" "}
+        estimates the late filing and late payment penalties and the interest.
+      </p>
     </CalcShell>
   );
 }
