@@ -60,7 +60,7 @@ export const PROMOS: Promo[] = [
     id: "prodom",
     name: "ProDom Expert",
     tagline: "Practical home-renovation advice and guides.",
-    url: "https://prodom-expert.ru/",
+    url: "https://prodom-expert.com/",
     accent: "#ea580c",
     lang: "RU",
   },

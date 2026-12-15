@@ -5,7 +5,7 @@
 // Scope: the English versions of our family sites — the topically-adjacent
 // tool/calculator sites first, then foundaday and the owner's portfolio
 // (owner's call). We link each site's /en URL and keep the RU/KY-only content
-// sites (prodom-expert.ru, 24zdorovie.com, bilimjol.com) and izngames.com out,
+// sites (prodom-expert.com, 24zdorovie.com, bilimjol.com) and izngames.com out,
 // to limit a cross-language sitewide-footer footprint.
 
 export interface NetworkSite {

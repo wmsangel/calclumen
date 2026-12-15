@@ -149,7 +149,7 @@ nofollow) — обмен SEO-весом между нашими сайтами. 
 | foundaday | foundaday.com/en | ежедневные находки |
 | Dasha Motion | dasha-motion.com/en | моушн-дизайн портфолио (сайт жены) |
 
-**НЕ в сети (намеренно):** RU/KZ-сайты (prodom-expert.ru, 24zdorovie.com, bilimjol.com)
+**НЕ в сети (намеренно):** RU/KZ-сайты (prodom-expert.com, 24zdorovie.com, bilimjol.com)
 и izngames.com — чтобы не плодить кросс-языковой сквозной PBN-футпринт.
 ⚠️ Dasha Motion — iGaming-adjacent контент; при проблемах с AdSense её можно убрать.
 
