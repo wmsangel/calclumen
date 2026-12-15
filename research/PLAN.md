@@ -30,9 +30,9 @@ OneLink — настраиваем (шаги в #9); finance — построи�
    rhythm/calclumen.com.md). Шаги и дни (ритм не ломаем: вт — налоговый хаб, чт — контент):
    - **Шаг 1 (16.11, сделано):** Removals стоп, сокращений нет, ядро записано. Предусловие шага 3 — отменить 3 prefix-Removals
      (units/data/combinations) в GSC (кто — см. вопрос диспетчеру).
-   - **Шаг 4 (чт 19.11 ✅ интерцепция включена; контроль crawl stats 03.12):** TTFB Googlebot 450 → <200 мс: OpenNext Cache API / edge-кэш HTML (рецепт сети: foundaday 14.11, <!-- due:2026-12-15 --> <!-- crm:0mwis99albfa94ccf616416c0 -->
+   - **Шаг 4 (чт 19.11 ✅ интерцепция включена; контроль crawl stats 03.12):** TTFB Googlebot 450 → <200 мс: OpenNext Cache API / edge-кэш HTML (рецепт сети: foundaday 14.11, <!-- due:2026-12-17 --> <!-- crm:0mwis99albfa94ccf616416c0 -->
      pawdget 18.11), проверка `cf-cache-status`/TTFB под UA Googlebot; контроль по crawl stats 03.12.
-2. **Мониторить возврат индексации и показов** — money-страницы висят «unknown»/«crawled, <!-- due:2026-12-15 --> <!-- crm:0mvarrq879483bda28298ad8b -->
+2. **Мониторить возврат индексации и показов** — money-страницы висят «unknown»/«crawled, <!-- due:2026-12-22 --> <!-- crm:0mvarrq879483bda28298ad8b -->
    not indexed», показы ~0, кликов из поиска 0 (понижение). Все внутренние рычаги под обнаружение
    уже в проде (контекстные ссылки + embed-движок + Spotlight + «Try also»). `трафик`
    📊 **Срез 03.11 (seo-stats):** показы/клики 7д = **0 / 0**, 28д = **42 показа / 1 клик**, пред-28д = **78 / 0**
@@ -45,7 +45,7 @@ OneLink — настраиваем (шаги в #9); finance — построи�
    что именно в 270 «просканировано, не проиндексировано» и 696 «неизвестны Google» (какие URL/кластеры, в sitemap
    ли они, дата последнего обхода, canonical Google vs наш, есть ли на них внутренние ссылки), и вывод, что чинить.
    · **→сам** (чтение данных GSC/CF + судейство; не код)
-3. **Сверять ЖИВЫЕ офферы еженедельно + заводить новые одобренные** — ⚠️ аппрувы Admitad <!-- due:2026-12-15 --> <!-- crm:0mvarrq8a86f59ada20afff1a -->
+3. **Сверять ЖИВЫЕ офферы еженедельно + заводить новые одобренные** — ⚠️ аппрувы Admitad <!-- due:2026-12-22 --> <!-- crm:0mvarrq8a86f59ada20afff1a -->
    ОТКАТЫВАЮТСЯ (12.10 так умерли Square + Doctronic). Раз в неделю: `GET /advcampaigns/
    website/2988056/` → у каждого нашего оффера `connection_status=active`, иначе убрать из кода.
    ✅ Сверка 12.11 (чт по ритму): Admitad API 11/11 active (43 кампании сайта), 20/20 диплинков 302 на верные площадки.
@@ -223,7 +223,7 @@ _(последние ~2 недели)_
   Тесты в CI перед деплоем + content-rules (стоп-слова, источники); бэклог без источников 78 страниц, только убывает.
   Следующий коммит: клики по кнопкам считаются tool_used; заголовок не распирает мобильный экран.
 - **Сверка с CRM 08.12** (задачи, которых не было в плане):
-  - Раздел self-employed tax <!-- crm:0mwd3jhww8 --> <!-- due: 2026-12-15 -->
+  - ✅ Раздел self-employed tax (закрыто в CRM) <!-- crm:0mwd3jhww8 -->
   - Контент 7/8 lump-sum-vs-annuity <!-- crm:0mw8ugae6e --> <!-- due: 2026-12-17 -->
   - Контент 8/8 credit-utilization <!-- crm:0mw8ugapy0 --> <!-- due: 2026-12-24 -->
   - Retirement 1/6 rmd апгрейд <!-- crm:0mwd4wesyc --> <!-- due: 2027-01-05 -->
@@ -234,7 +234,7 @@ _(последние ~2 недели)_
   - Домен calclumen.com истекает, решить судьбу <!-- crm:0mx5p7tqx1 --> <!-- due: 2027-06-23 -->
 - **05.12 сб (ритм):** 15e1582/3da816c — **.ics календарь сроков 1040-ES** (кнопка на quarterly-странице, 5 сроков, напоминания 14/3 дня; T2 ✅ <!-- crm:0mwd3lfquba40d0720845d1f7 closed -->), **НГ-гирлянда** (10.12–10.01 по дате посетителя; ✅ <!-- crm:0mwk84on5f63e93163fdf9c34 closed -->),
   gtag: из page_location вырезаются q/s/query/search, meta google-adsense-account в HTML (тег `client=ca-pub-…` краулеру виден), CSP нет, search шлёт len/kind. **Приёмка Cursor** <!-- crm:0mx945jxd7 --> <!-- due:2026-12-08 -->: три ветки cursor/* проверены на временной ветке (tsc 0, 238 тестов, build 0, coast-fire 231,377 ✓; eslint 33 — старые), в main НЕ влиты — ждут «да» владельца. CJ-отказы: Barclays, TaxSlayer → нет в плане (AFFILIATE.md). Retirement 2/6 (coast-fire): **влит и на проде 06.12 (2372e63)** — CRM 0mwd4wf786 ✅, приёмка 0mx945jxd7 ✅; аудит-находка (кластеры) <!-- crm:0mx9y75o49676ec66cbb13987 --> <!-- due:2026-12-12 -->.
-- **03.12 Keeper:** кабинет «Account Not Active» (аккаунт отключён Keeper) — оффер остаётся снятым; ждём ответа поддержки, <!-- crm:0mx73bz3v91737358479a6e8b --> <!-- due:2026-12-15 -->; нет ответа → замена CJ/Impact.
+- **03.12 Keeper:** кабинет «Account Not Active» (аккаунт отключён Keeper) — оффер остаётся снятым; ждём ответа поддержки, <!-- crm:0mx73bz3v91737358479a6e8b --> <!-- due:2026-12-22 -->; нет ответа → замена CJ/Impact.
 - **03.12 чт (ритм, замеры):** GSC 7д 0/0, 28д 0 кликов / 15 показов (пред. 28д 1 / 37), данные до 30.11; Bing 7д 3 / 1 559, 28д 14 / 10 138.
   Инспекция: калькуляторы в индексе 16, «просканирована, не проиндексирована» 23 (было 20), «неизвестен» 41; кластеры units/data/combinations —
   108 в индексе (из всего), 25 просканированы, 34 неизвестны, 9 noindex. Офферы: Admitad 20/20 active, offers_check — замечаний по calclumen нет; все
@@ -292,11 +292,11 @@ _(последние ~2 недели)_
   **Страница 3/8** /en/extra-payment-calculator на проде (2d1e2e6). Плагин: technical 95/100 по новой странице (без Medium+),
   content 78/100, E-E-A-T 66 — советы (год в title, H2 под запросы, поля SEP-IRA/медстраховка) → в сб 21.11.
   CRM-метки (одна задача — одна строка):
-  - партнёрки AUTO/health <!-- crm:0mwlu1lxsc06ead10b69c955b --> <!-- due:2026-12-15 -->
-  - CJ заявки/статусы <!-- crm:0mwiradegdd036c1819e9d329 --> <!-- due:2026-12-15 -->
+  - ✅ партнёрки AUTO/health (закрыто в CRM) <!-- crm:0mwlu1lxsc06ead10b69c955b -->
+  - ✅ CJ заявки/статусы (закрыто в CRM) <!-- crm:0mwiradegdd036c1819e9d329 -->
   - Media.net (владелец: письмо pubsales) <!-- crm:0mwk66fae4ad70a65daf14f58 --> <!-- due:2027-01-06 -->
   - НГ-оформление <!-- crm:0mwk84on5f63e93163fdf9c34 --> <!-- due:2026-12-05 -->
-  - Keeper: клик с меткой в Performance → Sub ID <!-- crm:0mwopoelic80d7b6666a43d33 --> <!-- due:2026-12-04 -->
+  - ✅ Keeper: клик с меткой в Performance → Sub ID (закрыто в CRM) <!-- crm:0mwopoelic80d7b6666a43d33 -->
   - ✅ Next 16.4.6 (21.11) <!-- crm:0mwk91u252a07da96277b49ff -->
   - ✅ GA4 key event (19.11) <!-- crm:0mwk7itlx1a03dd2135800c6f -->
   - ✅ GSC Request Indexing add-days (конвейер) <!-- crm:0mwpsudqf1 --> <!-- due:2026-11-24 -->
@@ -367,7 +367,7 @@ GitHub Actions deploy.yml на push в main); эконом-деплой (бат�
 - **Сверка план ↔ CRM 10.12 (задачи, которых не было в плане):**
   - ✓ 12.12 Партнёрские ссылки, месячная проверка: клик в браузере по одной ссылке каждой программы <!-- crm:0mxe89t35a --> <!-- due:2026-12-12 --> (302 у 20 из 20 проверены 10.12).
   - ✓ 12.12 Фича F2: экспорт таблиц по годам в CSV + печать/PDF <!-- crm:0mw8ugbf01 --> <!-- due:2026-12-12 -->.
-  - Tax hub 5/5: IRS late-filing / late-payment / underpayment penalty calculator <!-- crm:0mwd3lh1f9 --> <!-- due:2026-12-15 -->.
+  - ✅ Tax hub 5/5: IRS late-filing / late-payment / underpayment penalty calculator (закрыто в CRM) <!-- crm:0mwd3lh1f9 -->.
   - Источники на калькуляторах, пачка 1: здоровье и ипотека (BMR, calories-burned, due-date, ideal-weight, target-heart-rate, BAC ✅ 10.12; остались body-fat, one-rep-max, ипотечные) <!-- crm:0mxe8vs9gc --> <!-- due:2026-12-17 -->.
   - Шаблонные страницы с общим текстом >50% (units/data/combinations) <!-- crm:0mxe8vuihf --> <!-- due:2026-12-19 -->.
   - Фича F1: ссылка на расчёт (состояние → URL, Copy link) <!-- crm:0mw8ugb314 --> <!-- due:2026-12-19 -->.
@@ -377,3 +377,9 @@ GitHub Actions deploy.yml на push в main); эконом-деплой (бат�
 - **12.12 сб (фича + кластеры).** F2 на проде: кнопка «Download CSV» (таблица по годам, UTF-8 с BOM, без формул) на mortgage, loan, rent-vs-buy, depreciation, extra-payment, compound-interest, investment-fee, retirement-savings; событие `download{tool, format:"csv"}`; печать уже была (PrintButton). Кластеры: fire, traditional-ira, cagr, dividend, apy, property-tax добавлены, все 63 finance-калькулятора в кластерах (тест). Браузерный клик по партнёрским ссылкам автоматикой невозможен: `/go` отдаёт 204 без реального жеста (штатная защита от ботов), 302 прямых ссылок 20/20 проверены 10.12. CJ: Chrome не залогинен в CJ, вход и 2FA делает владелец; CJ-задачи перенесены на 15.12.
 
 - **14.12 CJ:** статусы сняты в кабинете (чтение): TurboTax отказ 11.12, FreeTaxUSA отказ, TaxAct pending, активны GearUP/Surfshark/TicketNetwork (нерелевантны). Слотов под отказавших на сайте нет. Задачи CJ закрыты <!-- crm:0mwlu1lxsc --> <!-- crm:0mwiradegd -->; новая сверка CJ 22.12.
+
+
+## 15.12 вт (ритм)
+- IRS penalty calculator на проде (/en/irs-penalty-calculator, tax hub 5/5). Своего спроса в GSC/Bing нет; страница плановая, в выдаче — калькуляторы Keeper, eFile, SuperMoney. Ставки IRS заданы по 31.12.2026: **после публикации ставки Q1 2027 добавить в src/lib/math/irs-penalty.ts**. `контент` <!-- due:2027-01-05 -->
+- События: unit-страницы получили поле «Convert another value» (tool_used{units}) и cta_click на полный конвертер; проверить эффект 22.12.
+- TTFB: сервер 0,13–0,2 с по замерам, crawl stats недоступны.

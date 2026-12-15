@@ -33,3 +33,4 @@
 - https://calclumen.com/en/ideal-weight-calculator
 - https://calclumen.com/en/due-date-calculator
 - https://calclumen.com/en/bac-calculator (источники)
+- 15.12: /en/irs-penalty-calculator (новая), /en/quarterly-estimated-tax-calculator (ссылка на штрафы), /en/units/* (поле «перевести другое значение»)
