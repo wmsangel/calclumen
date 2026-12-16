@@ -83,6 +83,9 @@ export default async function Page({
   const q2 = `Why are there two answers?`;
   const a2 = `Storage is measured two ways: decimal (1 ${conv.toLabel} = 1000 of the next unit down) and binary (1 ${conv.toLabel} = 1024). Hard-drive and SSD capacities are advertised in decimal, while Windows and other systems report sizes in binary — which is why a "1 TB" drive shows as about 931 GB in your operating system.`;
 
+  const q3 = `Is 1 ${conv.fromLabel} 1000 or 1024 ${conv.toLabel}?`;
+  const a3 = `Both are used. The SI definition is 1000 (1 ${conv.fromLabel} = 1000 ${conv.toLabel}). The 1024 value is the binary convention, which NIST names with separate prefixes (kibi, mebi, gibi: 1 GiB = 1024 MiB), so ${value} ${conv.fromLabel} is ${dec} ${conv.toLabel} in decimal and ${bin} ${conv.toLabel} in binary.`;
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -90,6 +93,7 @@ export default async function Page({
       mainEntity: [
         { "@type": "Question", name: q1, acceptedAnswer: { "@type": "Answer", text: a1 } },
         { "@type": "Question", name: q2, acceptedAnswer: { "@type": "Answer", text: a2 } },
+        { "@type": "Question", name: q3, acceptedAnswer: { "@type": "Answer", text: a3 } },
       ],
     },
     {
@@ -132,8 +136,13 @@ export default async function Page({
       <h1 className="display mt-4 text-4xl sm:text-5xl">
         {value} {conv.fromLabel} to {conv.toLabel}
       </h1>
-      <p className="mt-3 text-lg text-[var(--ink-soft)]">
-        {value} {conv.fromName} to {conv.toName}
+      <p className="mt-3 text-lg leading-relaxed">
+        <strong>
+          {value} {conv.fromLabel} = {dec} {conv.toLabel}
+        </strong>{" "}
+        by the decimal (SI) standard, where 1 {conv.fromLabel} = 1000 {conv.toLabel}. By the binary standard, where 1{" "}
+        {conv.fromLabel} = 1024 {conv.toLabel}, it is {bin} {conv.toLabel}. Use {dec} for drive and plan sizes
+        and {bin} when your operating system counts in 1024s.
       </p>
 
       <div className="mt-6">
@@ -167,22 +176,29 @@ export default async function Page({
         <h2 className="text-xl font-semibold">
           {conv.fromName} to {conv.toName} table
         </h2>
-        <p className="mt-1 text-sm text-[var(--ink-soft)]">Decimal (SI) values.</p>
+        <p className="mt-1 text-sm text-[var(--ink-soft)]">Decimal (SI, ×1000) and binary (×1024) values.</p>
         <table className="mt-3 w-full text-sm">
           <thead>
             <tr className="text-left text-[var(--ink-soft)]">
               <th className="py-1.5 font-medium">{conv.fromLabel}</th>
-              <th className="py-1.5 font-medium">{conv.toLabel}</th>
+              <th className="py-1.5 font-medium">{conv.toLabel} (decimal)</th>
+              <th className="py-1.5 font-medium">{conv.toLabel} (binary)</th>
             </tr>
           </thead>
           <tbody className="tabular-nums">
             {rows.map((v) => (
               <tr key={v} className="border-t border-[var(--rule)]">
                 <td className="py-1.5">
-                  {v === value ? (
-                    <strong>
-                      {v} {conv.fromLabel}
-                    </strong>
+                  {v === value || !conv.values.includes(v) ? (
+                    v === value ? (
+                      <strong>
+                        {v} {conv.fromLabel}
+                      </strong>
+                    ) : (
+                      <>
+                        {v} {conv.fromLabel}
+                      </>
+                    )
                   ) : (
                     <Link
                       href={`/${locale}/data/${v}-${conv.from}-to-${conv.to}`}
@@ -194,6 +210,9 @@ export default async function Page({
                 </td>
                 <td className="py-1.5">
                   {fmtSize(convertDecimal(v, conv))} {conv.toLabel}
+                </td>
+                <td className="py-1.5">
+                  {fmtSize(convertBinary(v, conv))} {conv.toLabel}
                 </td>
               </tr>
             ))}
@@ -215,6 +234,25 @@ export default async function Page({
         </p>
       </section>
 
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold">
+          How to convert {conv.fromName} to {conv.toName}
+        </h2>
+        <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-[var(--ink-soft)] leading-relaxed">
+          <li>
+            Decide which standard you need: decimal (×1000) for advertised capacities and data plans, binary
+            (×1024) for what an operating system reports.
+          </li>
+          <li>
+            Multiply the number of {conv.fromName} by 1000 (decimal) or 1024 (binary) for each step between{" "}
+            {conv.fromLabel} and {conv.toLabel}.
+          </li>
+          <li>
+            For {value} {conv.fromLabel}: {dec} {conv.toLabel} (decimal) or {bin} {conv.toLabel} (binary).
+          </li>
+        </ol>
+      </section>
+
       <PageSources sources={NIST_DATA} note={NIST_DATA_NOTE} />
 
       <section className="mt-10">
@@ -223,6 +261,7 @@ export default async function Page({
           {[
             { q: q1, a: a1 },
             { q: q2, a: a2 },
+            { q: q3, a: a3 },
           ].map((f) => (
             <details key={f.q} className="group card p-4">
               <summary className="cursor-pointer font-medium list-none flex justify-between items-center gap-4">

@@ -98,6 +98,8 @@ export function sizeTableValues(conv: SizeConversion, current: number): number[]
   );
   const set = new Set(anchors);
   set.add(current);
+  // Small values: also show the neighbours, so "6 GB" sits between 4 and 8 GB.
+  if (current <= 20) for (let d = -2; d <= 2; d++) if (Number.isInteger(current) && current + d > 0) set.add(current + d);
   return [...set].sort((a, b) => a - b);
 }
 

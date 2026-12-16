@@ -12,9 +12,9 @@ import { parseUnitSlug } from "@/lib/programmatic/units";
 const CLUSTERS: CoreCluster[] = ["units", "data", "combinations"];
 
 describe("CLUSTER_CORE", () => {
-  it("has 28 units, 11 data, 26 combinations with no duplicates", () => {
+  it("has 28 units, 12 data, 26 combinations with no duplicates", () => {
     expect(CLUSTER_CORE.units).toHaveLength(28);
-    expect(CLUSTER_CORE.data).toHaveLength(11);
+    expect(CLUSTER_CORE.data).toHaveLength(12);
     expect(CLUSTER_CORE.combinations).toHaveLength(26);
 
     for (const name of CLUSTERS) {

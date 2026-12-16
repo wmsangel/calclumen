@@ -48,6 +48,7 @@ export const CLUSTER_CORE: Record<CoreCluster, string[]> = {
     "4000-kb-to-mb",
     "5-tb-to-gb",
     "512-mb-to-kb",
+    "6-gb-to-mb",
     "64-gb-to-mb",
     "7-gb-to-mb",
     "9-gb-to-mb",
