@@ -29,6 +29,9 @@ export function generateStaticParams() {
 
 const NIST_COMB = [
   { label: "NIST Digital Library of Mathematical Functions, section 26.3: Binomial coefficients", url: "https://dlmf.nist.gov/26.3" },
+  { label: "Microsoft Support: COMBIN function (Excel)", url: "https://support.microsoft.com/en-us/office/combin-function-12a3f276-0a21-423a-8de6-06990aaf638a" },
+  { label: "Google Docs Editors Help: COMBIN (Google Sheets)", url: "https://support.google.com/docs/answer/3093400" },
+  { label: "Texas Instruments: permutations and combinations on the TI-83/84 Plus family", url: "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/product-usage/11700" },
 ];
 const NIST_COMB_NOTE =
   "The count is the binomial coefficient C(n, k) = n! / (k! (n - k)!), which counts the ways to choose k items from n when order does not matter.";
@@ -83,6 +86,9 @@ export default async function Page({
   const q2 = `What is the formula for ${n} choose ${k}?`;
   const a2 = `The combinations formula is C(n, k) = n! / (k! · (n − k)!). For ${n} choose ${k}: ${n}! / (${k}! · ${n - k}!) = ${c}.`;
 
+  const q3 = `How do you calculate ${n} choose ${k} on a calculator or in Excel?`;
+  const a3 = `In Excel or Google Sheets type =COMBIN(${n},${k}), which returns ${c}. On a TI-84 Plus enter ${n}, press MATH, open the PRB menu, choose 3:nCr, enter ${k} and press ENTER. By hand, use ${n}! / (${k}! · ${n - k}!).`;
+
   const jsonLd = [
     {
       "@context": "https://schema.org",
@@ -90,6 +96,7 @@ export default async function Page({
       mainEntity: [
         { "@type": "Question", name: q1, acceptedAnswer: { "@type": "Answer", text: a1 } },
         { "@type": "Question", name: q2, acceptedAnswer: { "@type": "Answer", text: a2 } },
+        { "@type": "Question", name: q3, acceptedAnswer: { "@type": "Answer", text: a3 } },
       ],
     },
     {
@@ -205,7 +212,34 @@ export default async function Page({
         </p>
       </section>
 
-      <PageSources sources={NIST_COMB} note={NIST_COMB_NOTE} />
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold">
+          How to calculate {n} choose {k}
+        </h2>
+        <ul className="mt-3 space-y-2 text-[var(--ink-soft)] leading-relaxed">
+          <li>
+            <strong className="text-[var(--ink)]">Excel or Google Sheets:</strong> type{" "}
+            <code>
+              =COMBIN({n},{k})
+            </code>{" "}
+            and the cell shows {c}.
+          </li>
+          <li>
+            <strong className="text-[var(--ink)]">TI-84 Plus:</strong> enter {n}, press MATH, arrow to PRB, choose 3:nCr,
+            enter {k} and press ENTER to get {c}.
+          </li>
+          <li>
+            <strong className="text-[var(--ink)]">By hand:</strong> {n}! / ({k}! · {n - k}!) = {c}. Cancel the common
+            factorial terms first so the numbers stay small.
+          </li>
+        </ul>
+      </section>
+
+      <PageSources
+        sources={NIST_COMB}
+        note={NIST_COMB_NOTE}
+        reviewed={{ iso: "2026-12-17", label: "17 December 2026" }}
+      />
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Frequently asked questions</h2>
@@ -213,6 +247,7 @@ export default async function Page({
           {[
             { q: q1, a: a1 },
             { q: q2, a: a2 },
+            { q: q3, a: a3 },
           ].map((f) => (
             <details key={f.q} className="group card p-4">
               <summary className="cursor-pointer font-medium list-none flex justify-between items-center gap-4">

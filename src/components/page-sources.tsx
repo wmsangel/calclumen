@@ -4,9 +4,11 @@ export type PageSource = { label: string; url: string };
 export function PageSources({
   sources,
   note,
+  reviewed = { iso: "2026-12-10", label: "10 December 2026" },
 }: {
   sources: PageSource[];
   note: string;
+  reviewed?: { iso: string; label: string };
 }) {
   return (
     <section className="mt-10" aria-labelledby="page-sources">
@@ -24,7 +26,7 @@ export function PageSources({
         ))}
       </ul>
       <p className="mt-3 text-xs text-[var(--ink-soft)]">
-        Figures last reviewed <time dateTime="2026-12-10">10 December 2026</time>.
+        Figures last reviewed <time dateTime={reviewed.iso}>{reviewed.label}</time>.
       </p>
     </section>
   );
