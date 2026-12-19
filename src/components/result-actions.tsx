@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Check, Copy, Link2 } from "lucide-react";
 import { track } from "@/lib/track";
+import { shareUrl } from "@/lib/share-state";
 
 /** "Copy result" (a text summary) + "Copy link" (the current shareable URL). */
 export function ResultActions({ summary }: { summary: string }) {
@@ -37,7 +38,7 @@ export function ResultActions({ summary }: { summary: string }) {
       <button
         type="button"
         className={btn}
-        onClick={() => write(window.location.href, setLinked, "copy_link")}
+        onClick={() => write(shareUrl(document.querySelector<HTMLElement>("[data-calc-root]")), setLinked, "copy_link")}
       >
         {linked ? (
           <Check size={15} className="text-[var(--good)]" />

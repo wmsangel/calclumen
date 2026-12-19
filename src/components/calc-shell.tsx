@@ -15,6 +15,7 @@ import { CalcBadge } from "./calc-icon";
 import { AffiliateBlock } from "./affiliate-block";
 import { EuOfferBlock } from "./eu-offer-block";
 import { FavoriteButton } from "./favorite-button";
+import { CopyLinkButton } from "./copy-link-button";
 import { PrintButton } from "./print-button";
 import { EmbedSnippet } from "./embed-snippet";
 import { CalcUseTracker } from "./calc-use-tracker";
@@ -197,6 +198,7 @@ export function CalcShell({
           <h1 className="display text-3xl sm:text-4xl min-w-0 break-words hyphens-auto">{calc.heading}</h1>
         </div>
         <div className="shrink-0 pt-1 flex items-center gap-2 no-print">
+          <CopyLinkButton />
           <PrintButton />
           <FavoriteButton slug={slug} />
         </div>
