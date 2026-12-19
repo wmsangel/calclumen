@@ -224,8 +224,8 @@ _(последние ~2 недели)_
   Следующий коммит: клики по кнопкам считаются tool_used; заголовок не распирает мобильный экран.
 - **Сверка с CRM 08.12** (задачи, которых не было в плане):
   - ✅ Раздел self-employed tax (закрыто в CRM) <!-- crm:0mwd3jhww8 -->
-  - Контент 7/8 lump-sum-vs-annuity <!-- crm:0mw8ugae6e --> <!-- due: 2026-12-17 -->
-  - Контент 8/8 credit-utilization <!-- crm:0mw8ugapy0 --> <!-- due: 2026-12-24 -->
+  - Контент 7/8 lump-sum-vs-annuity <!-- crm:0mw8ugae6e --> <!-- due:2027-01-05 -->
+  - Контент 8/8 credit-utilization <!-- crm:0mw8ugapy0 --> <!-- due:2027-01-19 -->
   - Retirement 1/6 rmd апгрейд <!-- crm:0mwd4wesyc --> <!-- due: 2027-01-05 -->
   - Retirement 3/6 social-security break-even <!-- crm:0mwd4wfkd6 --> <!-- due: 2027-01-19 -->
   - Retirement 4/6 retirement withdrawal <!-- crm:0mwd4wfx28 --> <!-- due: 2027-01-26 -->
@@ -369,8 +369,8 @@ GitHub Actions deploy.yml на push в main); эконом-деплой (бат�
   - ✓ 12.12 Фича F2: экспорт таблиц по годам в CSV + печать/PDF <!-- crm:0mw8ugbf01 --> <!-- due:2026-12-12 -->.
   - ✅ Tax hub 5/5: IRS late-filing / late-payment / underpayment penalty calculator (закрыто в CRM) <!-- crm:0mwd3lh1f9 -->.
   - Источники на калькуляторах, пачка 1: здоровье и ипотека (BMR, calories-burned, due-date, ideal-weight, target-heart-rate, BAC ✅ 10.12; остались body-fat, one-rep-max, ипотечные) <!-- crm:0mxe8vs9gc --> <!-- due:2026-12-22 -->.
-  - Шаблонные страницы с общим текстом >50% (units/data/combinations) <!-- crm:0mxe8vuihf --> <!-- due:2026-12-19 -->.
-  - Фича F1: ссылка на расчёт (состояние → URL, Copy link) <!-- crm:0mw8ugb314 --> <!-- due:2026-12-19 -->.
+  - Шаблонные страницы с общим текстом >50% (units/data/combinations) <!-- crm:0mxe8vuihf --> <!-- due:2026-12-24 -->.
+  - ✅ Фича F1: ссылка на расчёт (состояние → URL, Copy link) (19.12, закрыто в CRM) <!-- crm:0mw8ugb314 -->.
   - Источники на калькуляторах, пачка 2: остальные страницы бэклога (72) <!-- crm:0mxe8vt219 --> <!-- due:2026-12-22 -->.
   - car-maintenance-cost-calculator в noindex: найти опубликованный источник цен обслуживания <!-- crm:0mxe8vtsy9 --> <!-- due:2026-12-26 -->.
 
@@ -395,3 +395,8 @@ GitHub Actions deploy.yml на push в main); эконом-деплой (бат�
   - s3: хвост /en/units/* под noindex не открывать и не дорабатывать; клики Bing в отчётах считать отдельно по страницам из sitemap (43 адреса) и по хвосту (272 адреса).
   - Экономический календарь: к calclumen не относится.
 
+
+
+## 19.12 сб (ритм: фича)
+- **F1 ссылка на расчёт ✅:** состояние всех калькуляторов ↔ `?calc=` (src/lib/share-state.ts, calc-use-tracker.tsx), кнопка Copy link в шапке CalcShell, ResultActions копирует ссылку с числами; GA4 page_location без `calc`. Проверено на проде (mortgage-calculator?calc=home-price:640000|interest-rate:5.9 → 640 000 и 5,9, платёж 4 266,56). Тесты 297. Новость: каналов нет (у calclumen своих нет).
+- Шаблонные страницы >50% общего текста: перенесено на 24.12, делать по типам, начиная с combinations. <!-- crm:0mxe8vuihf --> <!-- due:2026-12-24 -->
