@@ -1,4 +1,4 @@
-import { clusterRobots } from "@/lib/cluster-core";
+import { clusterRobots, isCoreCluster } from "@/lib/cluster-core";
 import { ClusterSiblings } from "@/components/cluster-siblings";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -44,12 +44,18 @@ export async function generateMetadata({
   if (!page) return {};
   const { conv, value } = page;
   const dec = fmtSize(convertDecimal(value, conv));
+  const bin = fmtSize(convertBinary(value, conv));
+  const core = isCoreCluster("data", slug);
   return {
     ...pageMetadata({
     locale,
     path: `data/${slug}`,
-    title: `${value} ${conv.fromLabel} to ${conv.toLabel}`,
-    description: `${value} ${conv.fromName} = ${dec} ${conv.toName} (decimal). See the binary value, the formula and a data storage converter.`,
+    title: core
+      ? `${value} ${conv.fromLabel} to ${conv.toLabel}: ${dec} or ${bin}?`
+      : `${value} ${conv.fromLabel} to ${conv.toLabel}`,
+    description: core
+      ? `${value} ${conv.fromLabel} is ${dec} ${conv.toLabel} (decimal, ×1000) or ${bin} ${conv.toLabel} (binary, ×1024). Which one to use, the steps and a table of nearby sizes.`
+      : `${value} ${conv.fromName} = ${dec} ${conv.toName} (decimal). See the binary value, the formula and a data storage converter.`,
     keywords: [
       `${value} ${conv.from} to ${conv.to}`,
       `${value} ${conv.from} in ${conv.to}`,

@@ -1,4 +1,4 @@
-import { clusterRobots } from "@/lib/cluster-core";
+import { clusterRobots, isCoreCluster } from "@/lib/cluster-core";
 import { ClusterSiblings } from "@/components/cluster-siblings";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -47,12 +47,15 @@ export async function generateMetadata({
   if (!page) return {};
   const { n, k } = page;
   const c = groupBig(nCr(n, k));
+  const core = isCoreCluster("combinations", slug);
   return {
     ...pageMetadata({
     locale,
     path: `combinations/${slug}`,
-    title: `${n} choose ${k}`,
-    description: `${n} choose ${k} = ${c}. See the formula, the permutations value and a free combinations calculator.`,
+    title: core ? `${n} choose ${k} = ${c}: formula, Excel, TI-84` : `${n} choose ${k}`,
+    description: core
+      ? `${n} choose ${k} = ${c}. The formula by hand, =COMBIN(${n},${k}) in Excel or Sheets, and the key steps on a TI-84 Plus.`
+      : `${n} choose ${k} = ${c}. See the formula, the permutations value and a free combinations calculator.`,
     keywords: [
       `${n} choose ${k}`,
       `${n}C${k}`,

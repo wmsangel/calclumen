@@ -1,4 +1,4 @@
-import { clusterRobots } from "@/lib/cluster-core";
+import { clusterRobots, isCoreCluster } from "@/lib/cluster-core";
 import { ClusterSiblings } from "@/components/cluster-siblings";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -67,12 +67,19 @@ export async function generateMetadata({
   if (!page) return {};
   const { conv, value } = page;
   const result = formatNumber(convertUnit(value, conv), conv.precision);
+  // Indexed (core) pages get a fuller snippet: Bing answers the bare number
+  // itself, so the title and description say what else is on the page.
+  const core = isCoreCluster("units", slug);
   return {
     ...pageMetadata({
     locale,
     path: `units/${slug}`,
-    title: `${value} ${conv.fromUnit} to ${conv.toUnit}`,
-    description: `${value} ${conv.fromName} equals ${result} ${conv.toName}. See the formula, a conversion table and a free ${conv.category} converter.`,
+    title: core
+      ? `${value} ${conv.fromUnit} to ${conv.toUnit}: ${result} (formula + table)`
+      : `${value} ${conv.fromUnit} to ${conv.toUnit}`,
+    description: core
+      ? `${value} ${conv.fromName} = ${result} ${conv.toName}. The formula with a worked example, a table of nearby values and a box to convert your own number.`
+      : `${value} ${conv.fromName} equals ${result} ${conv.toName}. See the formula, a conversion table and a free ${conv.category} converter.`,
     keywords: [
       `${value} ${conv.fromUnit} to ${conv.toUnit}`,
       `${value} ${conv.fromName} to ${conv.toName}`,
