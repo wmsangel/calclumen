@@ -35,7 +35,7 @@ const SHORTCUTS: Record<string, Shortcut> = {
 };
 
 function fmt(n: number, precision: number): string {
-  const d = Math.abs(n) >= 100 ? Math.min(precision, 1) : precision;
+  const d = Math.abs(n) >= 100 ? Math.min(precision, 2) : precision;
   return Number(n.toFixed(d)).toLocaleString("en-US", { maximumFractionDigits: d });
 }
 
