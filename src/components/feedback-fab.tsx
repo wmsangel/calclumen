@@ -42,7 +42,7 @@ export function FeedbackFab({ locale }: { locale: Locale }) {
   }
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 no-print flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-[41] no-print flex flex-col items-end gap-3">
       {open ? (
         <div
           ref={panelRef}

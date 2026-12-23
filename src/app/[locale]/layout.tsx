@@ -53,6 +53,10 @@ export default async function LocaleLayout({
       {/* izn-beacon — маячок сети без кук и без согласия (izn.project.stats/beacon/README.md).
           Без условия на согласие; события через track() → iznTrack (очередь до загрузки). */}
       <Script id="izn-beacon" strategy="afterInteractive" src="https://b.izntools.com/b.js" />
+      {/* Новогодний снег со снеговиком внизу экрана (владелец, 23.12.2026). Общий скрипт сети,
+          сам выключается после 14.01.2027 — тогда эту строку убрать. Холст pointer-events:none,
+          z-index 40; кнопка отзывов поднята до 41, чтобы рисоваться поверх снега. */}
+      <Script id="izn-snow" strategy="afterInteractive" src="https://b.izntools.com/snow.js" />
       {/* Cloudflare Web Analytics — маячок без кук и без согласия; сайт идёт мимо
           прокси, поэтому вставляется руками */}
       <Script
