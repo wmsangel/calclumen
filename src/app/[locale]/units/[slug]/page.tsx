@@ -17,6 +17,7 @@ import {
   tableValues,
   type UnitConversion,
 } from "@/lib/programmatic/units";
+import { unitNote } from "@/lib/programmatic/units-notes";
 import { getCalc } from "@/lib/calculators/registry";
 import { UnitTry } from "@/components/unit-try";
 import { AdSlot } from "@/components/ad-slot";
@@ -112,6 +113,7 @@ export default async function Page({
   const tool = getCalc(conv.converterSlug);
   const rows = tableValues(conv, value);
   const formulaPhrase = formula(conv);
+  const note = unitNote(conv, value);
 
   const q1 = `What is ${value} ${conv.fromUnit} in ${conv.toName}?`;
   const a1 = `${value} ${conv.fromName} equals ${result} ${conv.toName}. To convert, ${formulaPhrase}.`;
@@ -313,6 +315,24 @@ export default async function Page({
           </section>
         );
       })()}
+
+      {note ? (
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold">
+            Mental-math check for {value} {fLabel}
+          </h2>
+          <p className="mt-2 text-[var(--ink-soft)] leading-relaxed">
+            In your head, {note.rule}: {value} {fLabel} comes to about{" "}
+            <strong className="text-[var(--ink)]">
+              {note.approx} {tLabel}
+            </strong>
+            . The exact answer is {note.exact} {tLabel}, so the shortcut is off by{" "}
+            {note.error} {tLabel}
+            {conv.offset ? "" : ` (${note.errorPct}%)`}, which is {note.verdict}.
+          </p>
+          <p className="mt-2 text-[var(--ink-soft)] leading-relaxed">{note.basis}</p>
+        </section>
+      ) : null}
 
       <PageSources sources={NIST_UNITS} note={NIST_UNITS_NOTE} />
 

@@ -50,3 +50,13 @@ describe("parseSizeSlug", () => {
     expect(parseSizeSlug("nope")).toBeNull();
   });
 });
+
+import { shownCapacity, SIZES as _SIZES } from "./datasize";
+describe("shownCapacity", () => {
+  it("64 GB is 59.6 binary GB", () => {
+    const c = shownCapacity(_SIZES.find((s) => s.id === "gb-to-mb")!, 64);
+    expect(c.bytes).toBe(64e9);
+    expect(c.shown).toBeCloseTo(59.6, 1);
+    expect(c.gapPct).toBeCloseTo(6.9, 1);
+  });
+});

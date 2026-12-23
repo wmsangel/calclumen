@@ -83,6 +83,11 @@ export default async function Page({
   const c = groupBig(nCr(n, k));
   const p = groupBig(nPr(n, k));
   const rows = chooseTableKs(n, k);
+  const factorialBig = (m: number) => {
+    let r = BigInt(1);
+    for (let i = 2; i <= m; i++) r *= BigInt(i);
+    return r;
+  };
 
   const q1 = `What is ${n} choose ${k}?`;
   const a1 = `${n} choose ${k} equals ${c}. It counts the number of ways to choose ${k} items from ${n} when the order does not matter.`;
@@ -236,6 +241,45 @@ export default async function Page({
             factorial terms first so the numbers stay small.
           </li>
         </ul>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold">
+          Checking {n} choose {k} three ways
+        </h2>
+        <ul className="mt-3 space-y-2 text-[var(--ink-soft)] leading-relaxed">
+          <li>
+            <strong className="text-[var(--ink)]">Symmetry.</strong>{" "}
+            {k === n - k ? (
+              <>
+                Choosing {k} from {n} is the same as leaving {n - k} behind, and here both are {k}, so the pick and the
+                leftover group are counted the same way.
+              </>
+            ) : (
+              <>
+                Choosing {k} from {n} is the same as choosing the {n - k} to leave out, so {n} choose {k} equals{" "}
+                {n} choose {n - k}
+                {" "}= {c}.
+              </>
+            )}
+          </li>
+          {k >= 1 && k < n ? (
+            <li>
+              <strong className="text-[var(--ink)]">Pascal&apos;s rule.</strong> Fix one item. Selections that include it
+              are {n - 1} choose {k - 1} = {groupBig(nCr(n - 1, k - 1))}; selections that skip it are {n - 1} choose {k} ={" "}
+              {groupBig(nCr(n - 1, k))}. Together: {groupBig(nCr(n - 1, k - 1))} + {groupBig(nCr(n - 1, k))} = {c}.
+            </li>
+          ) : null}
+          <li>
+            <strong className="text-[var(--ink)]">Order back in.</strong> Each group of {k} can be lined up in {k}! ={" "}
+            {groupBig(factorialBig(k))} orders, so {c} × {groupBig(factorialBig(k))} = {p}, the permutation count{" "}
+            {n}P{k}.
+          </li>
+        </ul>
+        <p className="mt-3 text-[var(--ink-soft)] leading-relaxed">
+          Among all {groupBig(BigInt(2) ** BigInt(n))} possible subsets of {n} items (every size from 0 to {n}), exactly{" "}
+          {c} have {k} members.
+        </p>
       </section>
 
       <PageSources

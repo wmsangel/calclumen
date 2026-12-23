@@ -109,3 +109,19 @@ export function fmtSize(n: number): string {
   const s = Number(n.toFixed(4)).toString();
   return s;
 }
+
+export interface ShownCapacity {
+  /** Exact bytes in `value` of the source unit under the decimal (SI) convention. */
+  bytes: number;
+  /** The same amount expressed in binary units of the same name (what Windows shows). */
+  shown: number;
+  /** Shortfall in percent versus the advertised figure. */
+  gapPct: number;
+}
+
+/** "A drive sold as N GB" — advertised (decimal) vs reported by the OS (binary). */
+export function shownCapacity(conv: SizeConversion, value: number): ShownCapacity {
+  const bytes = value * DEC[conv.from];
+  const shown = bytes / BIN[conv.from];
+  return { bytes, shown, gapPct: (1 - shown / value) * 100 };
+}

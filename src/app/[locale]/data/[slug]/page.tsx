@@ -12,6 +12,7 @@ import {
   convertDecimal,
   fmtSize,
   parseSizeSlug,
+  shownCapacity,
   sizeTableValues,
 } from "@/lib/programmatic/datasize";
 import { AdSlot } from "@/components/ad-slot";
@@ -83,6 +84,7 @@ export default async function Page({
   const dec = fmtSize(convertDecimal(value, conv));
   const bin = fmtSize(convertBinary(value, conv));
   const rows = sizeTableValues(conv, value);
+  const cap = shownCapacity(conv, value);
 
   const q1 = `How many ${conv.toName} is ${value} ${conv.fromLabel}?`;
   const a1 = `${value} ${conv.fromLabel} equals ${dec} ${conv.toLabel} using the decimal (SI) standard that drive makers and Google use, or ${bin} ${conv.toLabel} using the binary standard that operating systems use.`;
@@ -257,6 +259,22 @@ export default async function Page({
             For {value} {conv.fromLabel}: {dec} {conv.toLabel} (decimal) or {bin} {conv.toLabel} (binary).
           </li>
         </ol>
+      </section>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold">
+          What a {value} {conv.fromLabel} device shows in your system
+        </h2>
+        <p className="mt-2 text-[var(--ink-soft)] leading-relaxed">
+          A device sold as {value} {conv.fromLabel} holds {cap.bytes.toLocaleString("en-US")} bytes, because makers
+          count in decimal units. An operating system that divides by {conv.from === "kb" ? "1024" : conv.from === "mb" ? "1,048,576" : conv.from === "gb" ? "1,073,741,824" : "1,099,511,627,776"} bytes per{" "}
+          {conv.fromLabel} reports{" "}
+          <strong className="text-[var(--ink)]">
+            about {fmtSize(cap.shown)} {conv.fromLabel}
+          </strong>
+          , which is {cap.gapPct.toFixed(1)}% less than the label. Nothing is missing: the same bytes are counted with a
+          bigger unit (strictly a {conv.fromLabel.replace("B", "iB")}, per the IEC prefixes in the NIST note below).
+        </p>
       </section>
 
       <PageSources sources={NIST_DATA} note={NIST_DATA_NOTE} />
