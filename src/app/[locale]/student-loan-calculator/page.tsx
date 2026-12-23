@@ -36,6 +36,15 @@ const content: CalcContent = {
     "If repayment hasn't started yet, enter the months of school plus grace left so the accrued interest is capitalized.",
     "Add an extra monthly payment to see the interest saved and how much sooner the loan clears.",
   ],
+  methodology: [
+    "Federal Direct loans first disbursed from 1 July 2026 to 30 June 2027 carry fixed rates of 6.52% (undergraduate), 8.07% (graduate or professional) and 9.07% (PLUS). The calculator's default rate is the undergraduate rate (Federal Student Aid, checked 23 Dec 2026).",
+    "Interest accrues daily. On unsubsidized loans you owe the interest that accrues in school, and unpaid interest can be capitalized, meaning added to the principal. Federal loans have a six-month grace period after you leave school, and the Standard plan runs up to 10 years. Your own loan statement rate always overrides the default.",
+  ],
+  sources: [
+    { label: "Federal Student Aid — Federal Interest Rates and Fees (checked 23 Dec 2026)", url: "https://studentaid.gov/understand-aid/types/loans/interest-rates" },
+    { label: "Federal Student Aid — Subsidized and Unsubsidized Loans (checked 23 Dec 2026)", url: "https://studentaid.gov/understand-aid/types/loans/subsidized-unsubsidized" },
+    { label: "Federal Student Aid — Standard Repayment Plan (checked 23 Dec 2026)", url: "https://studentaid.gov/manage-loans/repayment/plans/standard" },
+  ],
   faq: [
     {
       q: "How is a student loan payment calculated?",

@@ -11,7 +11,7 @@ export function ElectricityCostCalculator() {
   const [power, setPower] = useState("1000");
   const [hoursPerDay, setHoursPerDay] = useState("4");
   const [quantity, setQuantity] = useState("1");
-  const [rate, setRate] = useState("0.17");
+  const [rate, setRate] = useState("0.19");
   const [currency, setCurrency] = useState("USD");
 
   const w = num(power);

@@ -36,6 +36,13 @@ const content: CalcContent = {
     "Enter your other monthly debt payments, such as loans and minimum card payments.",
     "Read your DTI ratio, front-end ratio and the category lenders would place you in.",
   ],
+  methodology: [
+    "DTI is all monthly debt payments divided by gross monthly income, which is the income before taxes and other deductions. The CFPB's example: $2,000 of monthly debt on $6,000 gross income is 33% (CFPB, reviewed 9 Nov 2026).",
+    "The CFPB notes that different loan products and lenders have different DTI limits. The 36% and 43% bands in this calculator are common rules of thumb, not a legal standard, so check your own lender's limit.",
+  ],
+  sources: [
+    { label: "CFPB — What is a debt-to-income ratio? (reviewed 9 Nov 2026)", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" },
+  ],
   faq: [
     {
       q: "What is a good debt-to-income ratio?",

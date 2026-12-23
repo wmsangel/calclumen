@@ -36,6 +36,14 @@ const content: CalcContent = {
     "Read your LTV ratio, loan amount and down payment percentage.",
     "Check the note on whether PMI is likely to apply.",
   ],
+  methodology: [
+    "LTV compares the amount you are financing with the appraised value of the property; a larger down payment lowers it (CFPB, reviewed 14 Jan 2025). Lenders use it to decide whether to lend, how much, at what rate and whether mortgage insurance is needed.",
+    "The 80% line comes from the CFPB's PMI guidance: a conventional loan with less than 20% down may require PMI, and at 20% down it does not (CFPB, reviewed 9 Nov 2026). Exact limits vary by lender and loan type.",
+  ],
+  sources: [
+    { label: "CFPB — What is a loan-to-value ratio and how does it relate to my costs? (reviewed 14 Jan 2025)", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-to-value-ratio-and-how-does-it-relate-to-my-costs-en-121/" },
+    { label: "CFPB — What is private mortgage insurance? (reviewed 9 Nov 2026)", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/" },
+  ],
   faq: [
     {
       q: "What is a good LTV ratio?",

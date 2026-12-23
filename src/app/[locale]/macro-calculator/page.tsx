@@ -38,6 +38,13 @@ const content: CalcContent = {
     "Pick a macro split: Balanced, High-protein or Low-carb.",
     "Read your adjusted target calories along with grams of protein, carbs and fat.",
   ],
+  methodology: [
+    "Energy per gram (4 kcal protein and carbs, 9 kcal fat) is the standard conversion used in food labelling. The calorie adjustments (×0.8 cut, ×1.15 bulk) and the three split presets are this calculator's own starting points, not clinical guidance.",
+    "The high-protein preset targets the range from a 2018 meta-analysis of 49 trials: protein beyond about 1.6 g per kg of body weight per day gave no further resistance-training gains in fat-free mass (Morton et al., Br J Sports Med 2018).",
+  ],
+  sources: [
+    { label: "Morton RW et al. — Protein supplementation and resistance training-induced gains in muscle mass and strength, Br J Sports Med 2018", url: "https://pubmed.ncbi.nlm.nih.gov/28698222/" },
+  ],
   faq: [
     {
       q: "How are macros calculated from calories?",

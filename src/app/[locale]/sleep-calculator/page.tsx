@@ -38,6 +38,14 @@ const content: CalcContent = {
     "Read the list of suggested times, each labelled with how many 90-minute cycles it gives you.",
     "Aim for one of the highlighted five or six cycle options, which suit most adults.",
   ],
+  methodology: [
+    "The 90-minute cycle and 15-minute fall-asleep time are common averages. Real cycles vary between people and nights, so treat the times as targets.",
+    "For total sleep, the CDC lists 7 or more hours for adults aged 18 to 60 and 7 to 9 hours from age 61 (CDC, updated 15 May 2024). A joint consensus statement of the American Academy of Sleep Medicine and Sleep Research Society makes the same recommendation of at least 7 hours for adults (2015).",
+  ],
+  sources: [
+    { label: "CDC — About Sleep (updated 15 May 2024)", url: "https://www.cdc.gov/sleep/about/index.html" },
+    { label: "Watson NF et al. — Recommended Amount of Sleep for a Healthy Adult, AASM and SRS consensus statement, J Clin Sleep Med 2015", url: "https://pubmed.ncbi.nlm.nih.gov/25979105/" },
+  ],
   faq: [
     {
       q: "How long is one sleep cycle?",

@@ -51,7 +51,7 @@ function monthsLabel(m: number): string {
 
 export function StudentLoanCalculator() {
   const [amount, setAmount] = useState("35000");
-  const [rate, setRate] = useState("6.53");
+  const [rate, setRate] = useState("6.52");
   const [years, setYears] = useState("10");
   const [extra, setExtra] = useState("0");
   const [grace, setGrace] = useState("0");

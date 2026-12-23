@@ -36,6 +36,13 @@ const content: CalcContent = {
     "Adjust the luteal phase if you know it; otherwise leave it at 14 days.",
     "Read your estimated ovulation day, fertile window and next period date.",
   ],
+  methodology: [
+    "The estimate is simple counting: next period minus the luteal phase (14 days by default) gives the ovulation day. The luteal phase and cycle length are inputs you can change, and real ovulation shifts from cycle to cycle.",
+    "The six-day fertile window rests on a study of 221 women trying to conceive, using urinary hormone measurements: conception occurred only when intercourse fell in the six days ending on the estimated day of ovulation, with probability from 0.10 five days before to 0.33 on ovulation day (Wilcox et al., N Engl J Med 1995).",
+  ],
+  sources: [
+    { label: "Wilcox AJ, Weinberg CR, Baird DD — Timing of sexual intercourse in relation to ovulation, N Engl J Med 1995", url: "https://pubmed.ncbi.nlm.nih.gov/7477165/" },
+  ],
   faq: [
     {
       q: "How is the ovulation date calculated?",

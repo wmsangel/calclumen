@@ -36,6 +36,14 @@ const content: CalcContent = {
     "Set the annual PMI rate (0.3%–1.5% of the loan is typical; ~0.5% is a common default).",
     "Read your monthly PMI, when it drops off and the total PMI you'll pay until then.",
   ],
+  methodology: [
+    "PMI is required on a conventional loan with less than 20% down; at 20% down it is not required. The monthly premium is added to the mortgage payment (CFPB, reviewed 9 Nov 2026).",
+    "You may ask the servicer to cancel PMI when the balance is scheduled to reach 80% of the home's original value, and the servicer must end it automatically at 78%, if you are current on payments (CFPB, reviewed 28 Aug 2026). The calculator amortizes your loan to find those dates. The annual PMI rate is your input: actual premiums depend on the lender, down payment and credit score. FHA and VA loans follow different rules.",
+  ],
+  sources: [
+    { label: "CFPB — What is private mortgage insurance? (reviewed 9 Nov 2026)", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-private-mortgage-insurance-en-122/" },
+    { label: "CFPB — When can I remove PMI from my loan? (reviewed 28 Aug 2026)", url: "https://www.consumerfinance.gov/ask-cfpb/when-can-i-remove-private-mortgage-insurance-pmi-from-my-loan-en-202/" },
+  ],
   faq: [
     {
       q: "How much is PMI per month?",

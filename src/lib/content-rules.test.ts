@@ -79,8 +79,6 @@ const SOURCE_BACKLOG = new Set([
   "dividend-calculator",
   "down-payment-calculator",
   "drywall-calculator",
-  "dti-calculator",
-  "electricity-cost-calculator",
   "emergency-fund-calculator",
   "fire-calculator",
   "flooring-calculator",
@@ -91,23 +89,18 @@ const SOURCE_BACKLOG = new Set([
   "gravel-calculator",
   "height-converter",
   "hourly-to-salary-calculator",
-  "inflation-calculator",
   "insulation-calculator",
   "lease-vs-buy-calculator",
   "length-converter",
   "life-insurance-calculator",
-  "ltv-calculator",
-  "macro-calculator",
   "margin-markup-calculator",
   "mortgage-refinance-calculator",
   "net-worth-calculator",
   "one-rep-max-calculator",
   "oven-temperature-converter",
   "overtime-pay-calculator",
-  "ovulation-calculator",
   "pace-calculator",
   "paint-calculator",
-  "pmi-calculator",
   "property-tax-calculator",
   "rent-affordability-calculator",
   "rental-property-calculator",
@@ -118,11 +111,9 @@ const SOURCE_BACKLOG = new Set([
   "sales-tax-calculator",
   "savings-goal-calculator",
   "simple-interest-calculator",
-  "sleep-calculator",
   "speed-converter",
   "square-footage-calculator",
   "stair-calculator",
-  "student-loan-calculator",
   "temperature-converter",
   "tile-calculator",
   "timesheet-calculator",
@@ -131,7 +122,7 @@ const SOURCE_BACKLOG = new Set([
   "water-intake-calculator",
   "weight-converter",
 ]);
-const BACKLOG_CEILING = 72;
+const BACKLOG_CEILING = 63;
 
 const page = (slug: string) => readFileSync(join(SRC, "app", "[locale]", slug, "page.tsx"), "utf8");
 

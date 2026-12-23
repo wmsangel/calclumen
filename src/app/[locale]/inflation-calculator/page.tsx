@@ -36,6 +36,13 @@ const content: CalcContent = {
     "Set the annual inflation rate and the number of years.",
     "Read the adjusted amount, the total change and the percentage change.",
   ],
+  methodology: [
+    "The adjusted amount is amount × (1 + rate)^years for future value, and amount ÷ (1 + rate)^years for buying power. The inflation rate is your input.",
+    "For orientation, the Federal Reserve targets 2% inflation over the longer run, measured by the annual change in the price index for personal consumption expenditures (Federal Reserve Board FAQ, last updated 22 Aug 2025). Actual rates differ by country and year.",
+  ],
+  sources: [
+    { label: "Federal Reserve — Why does the Federal Reserve aim for inflation of 2 percent over the longer run? (updated 22 Aug 2025)", url: "https://www.federalreserve.gov/faqs/economy_14400.htm" },
+  ],
   faq: [
     {
       q: "What is the difference between future value and buying power?",
