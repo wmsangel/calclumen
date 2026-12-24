@@ -8,6 +8,7 @@ import { FeedbackFab } from "@/components/feedback-fab";
 import { PwaRegister } from "@/components/pwa-register";
 import { GoogleAnalytics } from "@/components/google-analytics";
 import { AdSense } from "@/components/adsense";
+import { NewYearCard } from "@/components/new-year";
 import { ClickTracker } from "@/components/click-tracker";
 
 export function generateStaticParams() {
@@ -41,6 +42,7 @@ export default async function LocaleLayout({
       </main>
       <SiteFooter locale={locale} />
       <FeedbackFab locale={locale} />
+      <NewYearCard />
       <CookieConsent locale={locale} />
 
       {/* Monetization + analytics — scoped to the public site, kept off /embed/*. */}

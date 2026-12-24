@@ -492,3 +492,30 @@ body {
   .ny-garland { animation: ny-twinkle 2.4s ease-in-out infinite alternate; }
 }
 @keyframes ny-twinkle { from { opacity: 0.55; } to { opacity: 1; } }
+
+/* New Year greeting card (24 Dec – 10 Jan), see NewYearCard. Explicit colours for both themes. */
+.ny-card {
+  position: fixed; left: 12px; bottom: 76px; z-index: 42;
+  display: flex; align-items: center; gap: 10px;
+  width: min(340px, calc(100vw - 24px)); padding: 10px 12px;
+  background: #fff6dc; color: #3b2a00; border: 1px solid #e9c46a; border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); font-size: 14px; line-height: 1.35;
+}
+.ny-card p { margin: 0; flex: 1; color: #3b2a00; }
+.ny-card-star { color: #c2410c; font-size: 18px; }
+.ny-card button {
+  background: transparent; color: #3b2a00; border: 0; font-size: 22px; line-height: 1;
+  cursor: pointer; padding: 2px 6px; min-width: 32px; min-height: 32px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ny-card { background: #2b2410; color: #fbe9b0; border-color: #6b5516; }
+  :root:not([data-theme="light"]) .ny-card p, :root:not([data-theme="light"]) .ny-card button { color: #fbe9b0; }
+  :root:not([data-theme="light"]) .ny-card-star { color: #f5a623; }
+}
+:root[data-theme="dark"] .ny-card { background: #2b2410; color: #fbe9b0; border-color: #6b5516; }
+:root[data-theme="dark"] .ny-card p, :root[data-theme="dark"] .ny-card button { color: #fbe9b0; }
+:root[data-theme="dark"] .ny-card-star { color: #f5a623; }
+@media (prefers-reduced-motion: no-preference) {
+  .ny-card { animation: ny-card-in 0.5s ease-out both; }
+}
+@keyframes ny-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
