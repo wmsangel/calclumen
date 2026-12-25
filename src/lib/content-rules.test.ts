@@ -70,7 +70,6 @@ const SOURCE_BACKLOG = new Set([
   "car-affordability-calculator",
   "cd-calculator",
   "concrete-calculator",
-  "cooking-conversion-calculator",
   "currency-converter",
   "data-storage-converter",
   "debt-consolidation-calculator",
@@ -83,7 +82,6 @@ const SOURCE_BACKLOG = new Set([
   "fire-calculator",
   "flooring-calculator",
   "fuel-cost-calculator",
-  "fuel-economy-converter",
   "gpa-calculator",
   "grade-calculator",
   "gravel-calculator",
@@ -91,7 +89,6 @@ const SOURCE_BACKLOG = new Set([
   "hourly-to-salary-calculator",
   "insulation-calculator",
   "lease-vs-buy-calculator",
-  "length-converter",
   "life-insurance-calculator",
   "margin-markup-calculator",
   "mortgage-refinance-calculator",
@@ -111,18 +108,14 @@ const SOURCE_BACKLOG = new Set([
   "sales-tax-calculator",
   "savings-goal-calculator",
   "simple-interest-calculator",
-  "speed-converter",
   "square-footage-calculator",
   "stair-calculator",
   "temperature-converter",
   "tile-calculator",
   "timesheet-calculator",
-  "unit-converter",
-  "volume-converter",
   "water-intake-calculator",
-  "weight-converter",
 ]);
-const BACKLOG_CEILING = 63;
+const BACKLOG_CEILING = 56;
 
 const page = (slug: string) => readFileSync(join(SRC, "app", "[locale]", slug, "page.tsx"), "utf8");
 

@@ -37,6 +37,14 @@ const content: CalcContent = {
     "Pick the unit to convert to.",
     "Read the converted value, plus the full table of every supported unit.",
   ],
+  methodology: [
+    "The international inch is exactly 2.54 cm and the yard exactly 0.9144 m (NIST Guide to the SI, Appendix B.8; UK Weights and Measures Act 1985, Schedule 1: foot = 1/3 yard, inch = 1/36 yard, mile = 1,760 yards, so the mile is exactly 1,609.344 m).",
+    "Results are computed through metres and shown rounded for display.",
+  ],
+  sources: [
+    { label: "NIST Guide to the SI, Appendix B.8: Factors for units listed alphabetically (checked 25 Dec 2026)", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" },
+    { label: "Weights and Measures Act 1985, Schedule 1: imperial units, UK gallon, stone and pound (checked 25 Dec 2026)", url: "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1" },
+  ],
   faq: [
     {
       q: "How many feet are in a metre?",

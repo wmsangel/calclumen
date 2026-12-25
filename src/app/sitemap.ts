@@ -82,6 +82,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       }
     }
 
+    // Printable conversion charts (stage 1: kg to lbs, 25 Dec 2026).
+    entries.push({ url: absUrl(locale, "charts/kg-to-lbs"), changeFrequency: "monthly", priority: 0.5 });
+
     // Note: all OTHER thin templated clusters are intentionally noindex and kept out
     // of the sitemap — the math clusters (factors, gcf-lcm, multiples, is-prime,
     // simplify, decimal-to-fraction, fraction-to-decimal, percent,

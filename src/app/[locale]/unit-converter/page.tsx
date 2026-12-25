@@ -36,6 +36,14 @@ const content: CalcContent = {
     "Pick the unit to convert from and the unit to convert to.",
     "Read the converted result underneath, shown to four decimal places.",
   ],
+  methodology: [
+    "Length, weight and volume factors come from NIST Guide to the SI, Appendix B.8 (for example 1 inch = 2.54 cm, 1 pound = 0.45359237 kg, 1 US gallon = 3.785411784 L). The UK gallon (4.54609 litres) and stone (14 pounds) are defined in the Weights and Measures Act 1985, Schedule 1.",
+    "Temperature uses the standard Celsius, Fahrenheit and Kelvin relations.",
+  ],
+  sources: [
+    { label: "NIST Guide to the SI, Appendix B.8: Factors for units listed alphabetically (checked 25 Dec 2026)", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" },
+    { label: "Weights and Measures Act 1985, Schedule 1: imperial units, UK gallon, stone and pound (checked 25 Dec 2026)", url: "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1" },
+  ],
   faq: [
     {
       q: "How many kilometres are in a mile?",

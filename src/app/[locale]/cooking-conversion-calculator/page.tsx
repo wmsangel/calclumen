@@ -36,6 +36,13 @@ const content: CalcContent = {
     "Pick the unit you want the result in under \"To\".",
     "Read the converted amount, plus a quick table in common kitchen units.",
   ],
+  methodology: [
+    "Kitchen measures are US customary volumes from NIST Guide to the SI, Appendix B.8: 1 cup = 236.588 mL, 1 fluid ounce = 29.5735 mL, 1 tablespoon = 14.7868 mL and 1 teaspoon = 4.92892 mL.",
+    "These convert volume to volume. Weight depends on the ingredient, so cups of flour and cups of water do not weigh the same.",
+  ],
+  sources: [
+    { label: "NIST Guide to the SI, Appendix B.8: Factors for units listed alphabetically (checked 25 Dec 2026)", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" },
+  ],
   faq: [
     {
       q: "How many millilitres are in a cup?",

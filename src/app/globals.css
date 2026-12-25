@@ -519,3 +519,9 @@ body {
   .ny-card { animation: ny-card-in 0.5s ease-out both; }
 }
 @keyframes ny-card-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* Printable conversion charts: keep a 150-row sheet on one page. */
+@media print {
+  .chart-print table { font-size: 10.5px; }
+  .chart-print td, .chart-print th { padding-top: 1px; padding-bottom: 1px; }
+}

@@ -37,6 +37,14 @@ const content: CalcContent = {
     "Pick the unit to convert to.",
     "Read the converted value, plus the full table of every supported unit.",
   ],
+  methodology: [
+    "US customary units follow NIST Guide to the SI, Appendix B.8: gallon 3.785412 L (exactly 3.785411784 L), quart and pint as 1/4 and 1/8 of it, plus the US cup and fluid ounce.",
+    "The UK (imperial) gallon is 4.54609 cubic decimetres by the Weights and Measures Act 1985, Schedule 1, which is why UK and US gallons differ by about 20%.",
+  ],
+  sources: [
+    { label: "NIST Guide to the SI, Appendix B.8: Factors for units listed alphabetically (checked 25 Dec 2026)", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" },
+    { label: "Weights and Measures Act 1985, Schedule 1: imperial units, UK gallon, stone and pound (checked 25 Dec 2026)", url: "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1" },
+  ],
   faq: [
     {
       q: "How many millilitres are in a litre?",

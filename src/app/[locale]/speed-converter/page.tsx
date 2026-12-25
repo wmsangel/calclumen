@@ -37,6 +37,13 @@ const content: CalcContent = {
     "Pick the unit to convert to.",
     "Read the converted value, plus the full table of all five units below.",
   ],
+  methodology: [
+    "The mile is exactly 1,609.344 m, so 1 mph is 0.44704 m/s; 1 km/h is 0.277778 m/s and 1 knot (one nautical mile per hour) is 0.514444 m/s (NIST Guide to the SI, Appendix B.8).",
+    "Results are computed through metres per second and shown rounded for display.",
+  ],
+  sources: [
+    { label: "NIST Guide to the SI, Appendix B.8: Factors for units listed alphabetically (checked 25 Dec 2026)", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" },
+  ],
   faq: [
     {
       q: "How many km/h are in one mph?",

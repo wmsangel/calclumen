@@ -37,6 +37,14 @@ const content: CalcContent = {
     "Pick the unit to convert to.",
     "Read the converted value, and use the table to see the weight in all five units at once.",
   ],
+  methodology: [
+    "The pound is defined as exactly 0.45359237 kg and the avoirdupois ounce as 1/16 pound (NIST Guide to the SI, Appendix B.8; UK Weights and Measures Act 1985, Schedule 1). The same Act defines the stone as 14 pounds, about 6.35029 kg.",
+    "Results are computed through kilograms and shown rounded for display.",
+  ],
+  sources: [
+    { label: "NIST Guide to the SI, Appendix B.8: Factors for units listed alphabetically (checked 25 Dec 2026)", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" },
+    { label: "Weights and Measures Act 1985, Schedule 1: imperial units, UK gallon, stone and pound (checked 25 Dec 2026)", url: "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1" },
+  ],
   faq: [
     {
       q: "How many pounds are in a kilogram?",
