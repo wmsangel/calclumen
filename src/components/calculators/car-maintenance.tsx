@@ -13,6 +13,9 @@ const num = (s: string) => (s.trim() === "" ? NaN : Number(s));
 const usd = (n: number) => formatMoney(Math.round(n), "USD");
 const mi = (n: number) => n.toLocaleString("en-US");
 
+const AAA_CENTS: Partial<Record<VehicleType, number>> = { compact: 10.23, suv: 11.64, hybrid: 9.75, ev: 10.07 };
+const AAA_CLASS: Partial<Record<VehicleType, string>> = { compact: "small sedan", suv: "compact SUV", hybrid: "hybrid vehicle", ev: "electric vehicle" };
+
 export function CarMaintenanceCalculator() {
   const [type, setType] = useState<VehicleType>("compact");
   const [age, setAge] = useState("5");
@@ -71,6 +74,14 @@ export function CarMaintenanceCalculator() {
         <Stat label="Scheduled maintenance" value={r ? usd(r.scheduledAnnual) : "—"} sub="Fluids, filters, brakes, battery, tires — averaged per year" />
         <Stat label="Repair reserve" value={r ? usd(r.repairReserveAnnual) : "—"} sub={r ? `Unscheduled repairs, higher for a ${a}-year-old car` : undefined} />
       </div>
+
+      {r && AAA_CENTS[type] ? (
+        <p className="mt-3 text-sm text-[var(--ink-soft)]">
+          For comparison, AAA&apos;s 2025 Your Driving Costs study puts maintenance, repair and tires for a{" "}
+          {AAA_CLASS[type]} at {AAA_CENTS[type]}¢ per mile (15,000 miles a year, five years); this estimate is{" "}
+          {r.centsPerMile.toFixed(1)}¢.
+        </p>
+      ) : null}
 
       {r ? (
         <div className="mt-5">

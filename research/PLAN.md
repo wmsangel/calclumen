@@ -430,3 +430,7 @@ GitHub Actions deploy.yml на push в main); эконом-деплой (бат�
 ## 25.12 чт: печатные таблицы (шаг 1) и источники, пачка 2а
 - f1 шаг 1 /en/charts/kg-to-lbs: 3 листа (кг→фунты 1–150, фунты→кг до 300, унции→граммы 1–32), печать/PDF, PNG, CSV; события tool_opened{tool:charts}, tool_used (смена листа), print, download{format png|csv}; текст ~350 слов, FAQ 4, источник NIST; в sitemap. Раздел не расширять по стопу (<30 кликов Bing за 4 недели). <!-- crm:0mxr646lc3 -->
 - Источники, пачка 2а: weight, length, volume, speed, fuel-economy, cooking-conversion, unit-converter (NIST B.8 + Weights and Measures Act 1985, оба прочитаны 25.12). SOURCE_BACKLOG 63 → 56. Осталось: кредиты/накопления/стройка, body-fat, water-intake, temperature/oven/height/data-storage (нет прочитанного источника). <!-- crm:0mxe8vt219 -->
+
+## 26.12 пт: задачи дня
+- GSC Request Indexing: подано 2 (лимит дня): combinations/11-choose-2, 11-choose-3. Остались открытыми 11-choose-6, 11-choose-8 (<!-- crm:0mxzs8h417 --> <!-- crm:0mxzs8hiub -->) и concrete-calculator (<!-- crm:0my2h5r979 -->): лимит ~11 в день на аккаунт.
+- car-maintenance-cost-calculator: прочитан AAA Your Driving Costs 2025 (брошюра, сентябрь 2025): обслуживание+ремонт+шины 9.75–11.91 ¢/миля по классам, 11.04 в среднем. Источника цен по отдельным услугам (масло, колодки…) в открытом доступе не нашли, поэтому цены по умолчанию остаются нашими допущениями, как и сказано на странице, и страница остаётся noindex. Добавлено сравнение с AAA под результатом, «6–12 ¢» и «$700–$1 500» заменены на цифры AAA. <!-- crm:0mxe8vtsy9 -->
