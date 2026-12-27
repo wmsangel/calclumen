@@ -16,7 +16,6 @@ import { CalcBadge, CategoryBadge } from "@/components/calc-icon";
 import { MyCalculators } from "@/components/my-calculators";
 import { HomeOffers } from "@/components/home-offers";
 import { HOME_FEATURED, HOME_OFFERS_LABEL, publicOffer } from "@/lib/offers";
-import { NetworkPromo } from "@/components/network-promo";
 import { Spotlight } from "@/components/spotlight";
 import { SiteJsonLd } from "@/components/site-jsonld";
 
@@ -154,7 +153,6 @@ export default async function HomePage({
           ))}
         </div>
 
-        <NetworkPromo />
       </div>
     </div>
   );
