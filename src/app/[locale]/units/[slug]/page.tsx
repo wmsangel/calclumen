@@ -18,6 +18,7 @@ import {
   type UnitConversion,
 } from "@/lib/programmatic/units";
 import { unitNote } from "@/lib/programmatic/units-notes";
+import { compoundForms } from "@/lib/programmatic/units-compound";
 import { getCalc } from "@/lib/calculators/registry";
 import { UnitTry } from "@/components/unit-try";
 import { AdSlot } from "@/components/ad-slot";
@@ -54,6 +55,7 @@ function worked(conv: UnitConversion, value: number, resultStr: string) {
 const NIST_UNITS = [
   { label: "NIST Guide to the SI, Appendix B.8: Factors for units listed alphabetically", url: "https://www.nist.gov/pml/special-publication-811/nist-guide-si-appendix-b-conversion-factors/nist-guide-si-appendix-b8" },
 ];
+const UK_WM_ACT = { label: "Weights and Measures Act 1985, Schedule 1: stone, pound and ounce (checked 27 Dec 2026)", url: "https://www.legislation.gov.uk/ukpga/1985/72/schedule/1" };
 const NIST_UNITS_NOTE =
   "Conversion factors are the exact or published values in the NIST Guide to the SI, Appendix B (for example 1 inch = 2.54 cm, 1 yard = 0.9144 m, 1 mile = 1.609344 km, 1 pound = 0.45359237 kg). Temperature uses the standard Fahrenheit and Celsius relation.";
 
@@ -114,6 +116,7 @@ export default async function Page({
   const rows = tableValues(conv, value);
   const formulaPhrase = formula(conv);
   const note = unitNote(conv, value);
+  const compound = compoundForms(conv, value);
 
   const q1 = `What is ${value} ${conv.fromUnit} in ${conv.toName}?`;
   const a1 = `${value} ${conv.fromName} equals ${result} ${conv.toName}. To convert, ${formulaPhrase}.`;
@@ -316,6 +319,18 @@ export default async function Page({
         );
       })()}
 
+      {compound ? (
+        <section className="mt-10">
+          <h2 className="text-xl font-semibold">{compound.heading}</h2>
+          <ul className="mt-2 space-y-1 text-[var(--ink)]">
+            {compound.lines.map((l) => (
+              <li key={l} className="font-medium">{l}</li>
+            ))}
+          </ul>
+          <p className="mt-2 text-[var(--ink-soft)] leading-relaxed">{compound.basis}</p>
+        </section>
+      ) : null}
+
       {note ? (
         <section className="mt-10">
           <h2 className="text-xl font-semibold">
@@ -334,7 +349,7 @@ export default async function Page({
         </section>
       ) : null}
 
-      <PageSources sources={NIST_UNITS} note={NIST_UNITS_NOTE} />
+      <PageSources sources={compound && (conv.id === "lbs-to-kg" || conv.id === "kg-to-lbs") ? [...NIST_UNITS, UK_WM_ACT] : NIST_UNITS} note={NIST_UNITS_NOTE} />
 
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Frequently asked questions</h2>
