@@ -21,3 +21,6 @@ DOL overtime, DOL «401(k) fees», DOL «Top 10 ways» (403 и скрипту, �
 
 ## Тест
 `src/lib/source-links.test.ts`: новая или изменённая ссылка не проходит, пока её нет в `checked-sources.json`; список непроверенных может только сокращаться.
+
+## Открытие в браузере, 28.12
+Bogleheads (статья «Safe withdrawal rates» с разделом Trinity study) и NYT «Is It Better to Rent or Buy?» открываются и соответствуют подписям, переведены в проверенные. Три страницы DOL отдают Access Denied и в Chrome, fueleconomy.gov на обслуживании: перепроверка 14.01 (задача в CRM). Утверждения на страницах не меняли: ссылки не признаны сломанными.

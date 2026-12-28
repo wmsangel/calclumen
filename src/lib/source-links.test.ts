@@ -32,6 +32,6 @@ describe("source links", () => {
     expect(known.filter((u) => !used.has(u))).toEqual([]);
   });
   it("the unverified list only shrinks", () => {
-    expect(checked.unverified.length).toBeLessThanOrEqual(6);
+    expect(checked.unverified.length).toBeLessThanOrEqual(4);
   });
 });
