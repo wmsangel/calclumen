@@ -42,7 +42,7 @@ const content: CalcContent = {
   ],
   sources: [
     { label: "Mifflin MD et al., A new predictive equation for resting energy expenditure in healthy individuals, Am J Clin Nutr 1990", url: "https://pubmed.ncbi.nlm.nih.gov/2305711/" },
-    { label: "Dietary Guidelines for Americans 2020–2025 — estimated calorie needs", url: "https://www.dietaryguidelines.gov/" },
+    { label: "Dietary Guidelines for Americans 2020–2025 (PDF), Appendix 2 — estimated calorie needs", url: "https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf" },
   ],
   faq: [
     {

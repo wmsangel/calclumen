@@ -42,7 +42,7 @@ const content: CalcContent = {
   ],
   sources: [
     { label: "CFPB — What is a home equity loan?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-loan-en-106/" },
-    { label: "CFPB — What you should know about home equity lines of credit (HELOC)", url: "https://www.consumerfinance.gov/owning-a-home/explore/home-equity-line-of-credit/" },
+    { label: "CFPB — What is a home equity line of credit (HELOC)?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-a-home-equity-line-of-credit-heloc-en-107/" },
     { label: "IRS Publication 936 — Home mortgage interest deduction", url: "https://www.irs.gov/publications/p936" },
   ],
   faq: [

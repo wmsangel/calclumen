@@ -37,7 +37,7 @@ const content: CalcContent = {
     "Take at least that amount by the deadline to avoid the penalty.",
   ],
   sources: [
-    { label: "IRS — Required minimum distributions (page last reviewed 8 April 2026)", url: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds" },
+    { label: "IRS — Required minimum distributions (page last reviewed 8 December 2026)", url: "https://www.irs.gov/retirement-plans/plan-participant-employee/retirement-topics-required-minimum-distributions-rmds" },
     { label: "IRS Publication 590-B — Uniform Lifetime Table", url: "https://www.irs.gov/publications/p590b" },
   ],
   faq: [

@@ -79,7 +79,7 @@ const content: CalcContent = {
   ],
   sources: [
     { label: "12 CFR §1026.22 — Determination of annual percentage rate (Regulation Z)", url: "https://www.ecfr.gov/current/title-12/chapter-X/part-1026/subpart-C/section-1026.22" },
-    { label: "CFPB — What is the difference between a loan interest rate and the APR?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-135/" },
+    { label: "CFPB — What is the difference between a mortgage interest rate and an APR?", url: "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/" },
   ],
   faq: [
     {

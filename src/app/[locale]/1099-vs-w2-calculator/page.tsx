@@ -36,7 +36,7 @@ const content: CalcContent = {
     { label: "IRS Topic 751 — Social Security and Medicare withholding rates", url: "https://www.irs.gov/taxtopics/tc751" },
     { label: "IRS — About Schedule SE (Form 1040), Self-Employment Tax", url: "https://www.irs.gov/forms-pubs/about-schedule-se-form-1040" },
     { label: "IRS Rev. Proc. 2025-32 — 2026 brackets and standard deduction", url: "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" },
-    { label: "IRS Publication 535 — Self-employed health insurance deduction", url: "https://www.irs.gov/publications/p535" },
+    { label: "IRS Instructions for Form 7206 — Self-employed health insurance deduction", url: "https://www.irs.gov/instructions/i7206" },
   ],
   faq: [
     { q: "How much more should a 1099 contractor make than a W-2 employee?", a: "Enough to cover the employer half of FICA (7.65%), the benefits you lose and the paid time off, plus the risk of gaps between contracts. For a bare salary with no benefits that is roughly 20–30% more; with employer health insurance, a 401(k) match and 25 days off it is closer to 50%, as the example above shows. The calculator gives the exact break-even figure for your numbers." },

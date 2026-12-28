@@ -42,7 +42,7 @@ const content: CalcContent = {
     "Not modelled: refinancing before break-even, the time value of money, tax deductibility of points, lender credits (negative points) and changes to taxes, insurance or PMI.",
   ],
   sources: [
-    { label: "CFPB — What are discount points and lender credits?", url: "https://www.consumerfinance.gov/ask-cfpb/what-are-discount-points-and-lender-credits-and-how-do-they-work-en-136/" },
+    { label: "CFPB — How should I use lender credits and points (also called discount points)?", url: "https://www.consumerfinance.gov/ask-cfpb/how-should-i-use-lender-credits-and-points-also-called-discount-points-en-136/" },
     { label: "Freddie Mac — Primary Mortgage Market Survey", url: "https://www.freddiemac.com/pmms" },
   ],
   faq: [

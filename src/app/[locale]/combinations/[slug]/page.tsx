@@ -29,9 +29,8 @@ export function generateStaticParams() {
 
 const NIST_COMB = [
   { label: "NIST Digital Library of Mathematical Functions, section 26.3: Binomial coefficients", url: "https://dlmf.nist.gov/26.3" },
-  { label: "Microsoft Support: COMBIN function (Excel)", url: "https://support.microsoft.com/en-us/office/combin-function-12a3f276-0a21-423a-8de6-06990aaf638a" },
+  { label: "Microsoft Support: COMBIN function (Excel)", url: "https://support.microsoft.com/en-us/excel/functions/combin-function" },
   { label: "Google Docs Editors Help: COMBIN (Google Sheets)", url: "https://support.google.com/docs/answer/3093400" },
-  { label: "Texas Instruments: permutations and combinations on the TI-83/84 Plus family", url: "https://education.ti.com/en/customer-support/knowledge-base/ti-83-84-plus-family/product-usage/11700" },
 ];
 const NIST_COMB_NOTE =
   "The count is the binomial coefficient C(n, k) = n! / (k! (n - k)!), which counts the ways to choose k items from n when order does not matter.";

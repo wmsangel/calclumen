@@ -42,7 +42,7 @@ const content: CalcContent = {
     "Not modelled: taxes on the growth, fees and surrender charges of commercial annuity products, inflation, payments that grow over time (a growing annuity) and mortality-based pricing of lifetime annuities — a quote from an insurer reflects those and your age, and will differ from this time-value-of-money result.",
   ],
   sources: [
-    { label: "U.S. SEC Investor.gov — Annuities", url: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/insurance-products/annuities" },
+    { label: "U.S. SEC Investor.gov — Annuities", url: "https://www.investor.gov/introduction-investing/investing-basics/investment-products/annuities" },
     { label: "FINRA — Annuities", url: "https://www.finra.org/investors/investing/investment-products/annuities" },
   ],
   faq: [

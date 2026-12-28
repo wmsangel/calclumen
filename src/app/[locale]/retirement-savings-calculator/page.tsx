@@ -41,7 +41,7 @@ const content: CalcContent = {
     "Not modelled: employer matching (see the 401(k) calculator), annual contribution limits, taxes on withdrawal, fees, sequence-of-returns risk and years with losses — a fixed return is an illustration, not a forecast. For how long the money lasts after retirement, use the retirement withdrawal rules of thumb (the 4% guideline) rather than this accumulation model.",
   ],
   sources: [
-    { label: "U.S. SEC Investor.gov — Saving and investing for retirement", url: "https://www.investor.gov/additional-resources/retirement-toolkit" },
+    { label: "U.S. SEC Investor.gov — Retirement savings", url: "https://www.investor.gov/introduction-investing/investing-basics/investment-accounts/tax-advantaged-accounts/retirement-savings" },
     { label: "U.S. Department of Labor — Top 10 ways to prepare for retirement", url: "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/top-10-ways-to-prepare-for-retirement" },
   ],
   faq: [

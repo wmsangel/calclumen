@@ -42,7 +42,7 @@ const content: CalcContent = {
   ],
   sources: [
     { label: "U.S. SEC Investor.gov — Compound interest and return concepts", url: "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" },
-    { label: "CFA Institute — Time-weighted vs money-weighted returns (GIPS guidance)", url: "https://www.cfainstitute.org/en/ethics-standards/codes/gips-standards" },
+    { label: "CFA Institute — Global Investment Performance Standards (GIPS)", url: "https://rpc.cfainstitute.org/gips-standards" },
   ],
   faq: [
     {
